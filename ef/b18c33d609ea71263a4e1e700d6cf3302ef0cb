@@ -1,0 +1,23 @@
+velox/connectors/paimon/PaimonSplitReader.h
+  s_7850db776840e3::t_1b2701de75fe66 116-118
+velox/connectors/paimon/PaimonSplitReader.cpp
+  s_7850db776840e3::t_682b53d65d0b40 295-298
+velox/connectors/paimon/tests/PaimonConnectorTest.cpp
+  s_7850db776840e3::t_83b9922f2d27b1 41,2809-2929
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "efb18c33d609ea71263a4e1e700d6cf3302ef0cb",
+  "prompts": {},
+  "sessions": {
+    "s_7850db776840e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7850db776840e3",
+        "model": "unknown"
+      },
+      "human_author": "子懿 <ziyi.jxf@antgroup.com>"
+    }
+  }
+}

@@ -579,6 +579,13 @@ reported per column using ``column_<nodeId>`` and the column type. For example,
 ``parquet.pageLoadTimeNanos`` aggregates all Parquet columns, while
 ``parquet.column_2.BIGINT.pageLoadTimeNanos`` identifies one column.
 
+The Paimon connector reports the same stats. A Paimon split can hold several
+files, and its reader stats, such as ``skippedStrides`` and ``numStripes``, sum
+those of its files. A primary-key split of the deduplicate or first-row merge
+engine reads each file twice: once to merge the keys and once to return the
+merged rows. Both reads add to the IO stats, and only the second adds to the
+reader stats.
+
 .. list-table::
    :widths: 50 25 50
    :header-rows: 1
@@ -607,7 +614,9 @@ reported per column using ``column_<nodeId>`` and the column type. For example,
        over-reading.
    * - numStripes
      -
-     - The number of stripes read from the file.
+     - The number of stripes in the range of the file that the split reads,
+       including the stripes skipped based on statistics. Reported for DWRF and
+       ORC files.
    * - numPrefetch
      -
      - The number of prefetch operations issued.

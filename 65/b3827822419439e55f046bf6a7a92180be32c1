@@ -1,0 +1,19 @@
+velox/docs/monitoring/stats.rst
+  s_53c7c4b54b7214::t_7e410f6e84df3d 584-590
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65b3827822419439e55f046bf6a7a92180be32c1",
+  "prompts": {},
+  "sessions": {
+    "s_53c7c4b54b7214": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_53c7c4b54b7214",
+        "model": "unknown"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  }
+}

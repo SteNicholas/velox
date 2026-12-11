@@ -581,10 +581,13 @@ reported per column using ``column_<nodeId>`` and the column type. For example,
 
 The Paimon connector reports the same stats. A Paimon split can hold several
 files, and its reader stats, such as ``skippedStrides`` and ``numStripes``, sum
-those of its files. A primary-key split of the deduplicate or first-row merge
-engine reads each file twice: once to merge the keys and once to return the
-merged rows. Both reads add to the IO stats, and only the second adds to the
-reader stats.
+those of its files. A primary-key split is merged on read when it is not
+``rawConvertible``, or when one of its files, written by an older Paimon
+version, has no ``deleteRowCount``. Under the deduplicate and first-row merge
+engines, a merged split reads each file twice: once to merge the keys and once
+to return the merged rows. Both reads add to the IO stats, and only the second
+adds to the reader stats. Under the partial-update and aggregation merge
+engines, a merged split reads each file once and reports only IO stats.
 
 .. list-table::
    :widths: 50 25 50

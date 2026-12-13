@@ -1,0 +1,18 @@
+velox/connectors/paimon/tests/PaimonConnectorTest.cpp
+  h_c2741d62aa4e6d 3068-3091
+velox/connectors/paimon/PaimonSplitReader.cpp
+  h_c2741d62aa4e6d 18,222,224-230,238-251
+velox/connectors/paimon/PaimonMergeStream.h
+  h_c2741d62aa4e6d 152-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fd715b0f35a8c1baea743ab92a437f45d9ff9d0e",
+  "prompts": {},
+  "humans": {
+    "h_c2741d62aa4e6d": {
+      "author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  }
+}

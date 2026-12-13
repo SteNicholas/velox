@@ -1,0 +1,14 @@
+velox/docs/configs.rst
+  h_c2741d62aa4e6d 904-905
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "566667244349e6aeb8cb56027758794f5cc83cd1",
+  "prompts": {},
+  "humans": {
+    "h_c2741d62aa4e6d": {
+      "author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  }
+}

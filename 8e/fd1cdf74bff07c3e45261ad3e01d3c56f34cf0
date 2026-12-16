@@ -1,0 +1,70 @@
+velox/connectors/paimon/PaimonMergeSplitReader.h
+  h_f0a0fbe8c9b934 39-41
+velox/connectors/common/FileSplitReader.cpp
+  h_f0a0fbe8c9b934 703-706
+velox/connectors/paimon/PaimonSplitReader.cpp
+  h_f0a0fbe8c9b934 18-19,26,28,31-33,38-41,63-170,266-268,270-274,336-337,351-361,367-379,381-382,384,386,390,393-399,406,415-417,430-431,471-475,481
+velox/connectors/paimon/PaimonFieldMergeSplitReader.cpp
+  h_f0a0fbe8c9b934 162-166
+velox/docs/monitoring/stats.rst
+  h_f0a0fbe8c9b934 590-611
+velox/connectors/common/tests/FileSplitReaderTest.cpp
+  s_a94d6af4fba77a::t_9d71e86fc685ca 238,248,254
+velox/connectors/paimon/tests/PaimonMergeStreamTest.cpp
+  h_f0a0fbe8c9b934 40-41,206-208,214-222,237,244,246,250,266-267,337-348,358-375,392-396,402,405-406,409-410,413,416-421,424-425,427-433,437,441-448,450-453,465-469,499-502,533-534,559-562,602-605
+velox/connectors/paimon/PaimonMergeStream.h
+  h_f0a0fbe8c9b934 59-68,81-89,94-95,125-126,128-130,167-169,174,176-182,184-186,197-201,205-206,208-213
+velox/connectors/paimon/PaimonSplitReader.h
+  h_f0a0fbe8c9b934 86-89,96-101,105-106
+velox/connectors/paimon/PaimonMergeSplitReader.cpp
+  h_f0a0fbe8c9b934 198-199,203-204
+velox/connectors/paimon/tests/PaimonConnectorTest.cpp
+  h_f0a0fbe8c9b934 24,59,117-118,140,171,175,219,223,489-492,498-499,510-519,529,2818-2819,2942-2997,3722-3725,3730-3731,3734-3797,3799-3803,3816-3821,3827-3829,3832-3870,3872-3894,3896-3918,3924-3939,3942-3943,3945-3952,4242-4283
+  s_a94d6af4fba77a::t_2322f960ab3aa8 3809,3871,4622,4633-4637,4641,4643-4645,4648
+  s_a94d6af4fba77a::t_5b77d57dae487b 3798,3804,3810,3812,3825-3826,3830-3831,3954,3959-3982,3984-4015
+  s_a94d6af4fba77a::t_4d99b0852a492b 4076-4077
+  s_a94d6af4fba77a::t_99edf3ae517e49 4623-4632,4638,4646-4647
+  s_a94d6af4fba77a::t_1178190f05d7da 4639-4640,4642
+  s_a94d6af4fba77a::t_520457679a2255 3805-3808
+  s_a94d6af4fba77a::t_20b5640e2f2f02 3955,4016-4041,4043-4075,4078-4119,4240,4621
+  s_a94d6af4fba77a::t_34c3a0a9eef9b9 3811
+  s_a94d6af4fba77a::t_a4a244ef54c83d 3813-3815,3822-3824
+  s_a94d6af4fba77a::t_b6700ebe8faed2 3956-3958
+  s_a94d6af4fba77a::t_e8be4a315e4de7 4241,4620
+velox/connectors/paimon/PaimonDataFileMeta.h
+  h_f0a0fbe8c9b934 99-101
+velox/connectors/paimon/PaimonMergeStream.cpp
+  h_f0a0fbe8c9b934 19,25,73-102,152-156,164-165,173-174,176-177,290-292,306-310,312-336,339-341,344-366,374-376,378,381-386,389-405
+velox/connectors/paimon/tests/CMakeLists.txt
+  h_f0a0fbe8c9b934 120-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8efd1cdf74bff07c3e45261ad3e01d3c56f34cf0",
+  "prompts": {},
+  "humans": {
+    "h_f0a0fbe8c9b934": {
+      "author": "子懿 <ziyi.jxf@antgroup.com>"
+    }
+  },
+  "sessions": {
+    "s_a94d6af4fba77a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14dce63e-654f-43e0-90bf-9c3fea0e8054",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_1178190f05d7da": 1,
+    "t_20b5640e2f2f02": 3,
+    "t_2322f960ab3aa8": 1,
+    "t_4d99b0852a492b": 3,
+    "t_5b77d57dae487b": 1,
+    "t_99edf3ae517e49": 3,
+    "t_9d71e86fc685ca": 3
+  }
+}

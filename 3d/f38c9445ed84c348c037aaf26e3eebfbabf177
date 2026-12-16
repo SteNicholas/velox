@@ -1,0 +1,27 @@
+velox/connectors/paimon/PaimonMergeStream.h
+  h_f0a0fbe8c9b934 56-62,79-83,88,120-122,159-161,166,168-170,172-174,185-189,193-194,196-201
+velox/connectors/paimon/PaimonSplitReader.h
+  h_f0a0fbe8c9b934 96-98
+velox/connectors/paimon/PaimonMergeStream.cpp
+  h_f0a0fbe8c9b934 24,125-138,143,151,153,279-283,285-309,312-313,316-338,346-348,350,353-358,361-377
+velox/connectors/paimon/PaimonMergeSplitReader.h
+  h_f0a0fbe8c9b934 39-41
+velox/connectors/paimon/tests/PaimonMergeStreamTest.cpp
+  h_f0a0fbe8c9b934 40-41,206-208,214-223,238,245,247,251,267,394-395,411-484,511-514,545-546,571-574,614-617
+velox/connectors/paimon/PaimonSplitReader.cpp
+  h_f0a0fbe8c9b934 18-19,26,28,31-32,37-40,62-162,335-350,358-359,361,363,367,370-375,382,391,404
+velox/connectors/paimon/tests/PaimonConnectorTest.cpp
+  h_f0a0fbe8c9b934 487-490,496-497,508-517,3662-3665,3670-3671,3674-3692,3694-3739,3744-3746,3749-3783,3785-3789,3791-3856,3858-3865,3867,3988-4031
+  h_f0a0fbe8c9b934 3790
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3df38c9445ed84c348c037aaf26e3eebfbabf177",
+  "prompts": {},
+  "humans": {
+    "h_f0a0fbe8c9b934": {
+      "author": "子懿 <ziyi.jxf@antgroup.com>"
+    }
+  }
+}

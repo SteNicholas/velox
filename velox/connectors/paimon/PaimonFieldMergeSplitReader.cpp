@@ -153,6 +153,14 @@ PaimonFieldMergeSplitReader::PaimonFieldMergeSplitReader(
           scanSpec->childByName(
               std::string(PaimonSpecialFields::kRowKindColumn)) != nullptr) {}
 
+void PaimonFieldMergeSplitReader::setRuntimeStats(
+    dwio::common::RuntimeStats& runtimeStats) {
+  PaimonSplitReader::setRuntimeStats(runtimeStats);
+  for (auto* stream : streams_) {
+    stream->rebind(connectorQueryCtx_, runtimeStats);
+  }
+}
+
 bool PaimonFieldMergeSplitReader::open(uint64_t batchSize) {
   // The merged rows take partition values from the split, as raw reads do,
   // and every other column of the scan from the files.
@@ -175,8 +183,19 @@ bool PaimonFieldMergeSplitReader::open(uint64_t batchSize) {
     childSpec->setConstantValue(nullptr);
   }
   scanSpec_->resetCachedValues(false);
-  merge_ = std::make_unique<TreeOfLosers<PaimonMergeStream>>(
-      openMergeStreams(*paimonTableHandle_, valueColumns_, batchSize));
+  auto streams = openMergeStreams(
+      *paimonTableHandle_,
+      valueColumns_,
+      batchSize,
+      /*mergeNeedsFilePositions=*/false);
+  if (streams.empty()) {
+    return false;
+  }
+  for (const auto& stream : streams) {
+    streams_.push_back(stream.get());
+  }
+  merge_ =
+      std::make_unique<TreeOfLosers<PaimonMergeStream>>(std::move(streams));
   return true;
 }
 
@@ -196,7 +215,7 @@ uint64_t PaimonFieldMergeSplitReader::next(uint64_t size, VectorPtr& output) {
   output.reset();
   auto* merged = ensureMergeVector(maxRows);
   numOutputRows_ = 0;
-  uint64_t numFileRows{0};
+  uint64_t numMergedRows{0};
   for (;;) {
     auto* stream = merge_->next();
     if (stream == nullptr) {
@@ -219,10 +238,16 @@ uint64_t PaimonFieldMergeSplitReader::next(uint64_t size, VectorPtr& output) {
          .kind = stream->rowKind(),
          .fileIndex = stream->fileIndex()});
     stream->pop();
-    ++numFileRows;
+    ++numMergedRows;
   }
   flushCopies(*merged);
-  if (numFileRows == 0) {
+  // A call that merges no row may still count rows that the filters of the
+  // reads dropped, with no output row.
+  uint64_t numScannedRows{numMergedRows};
+  for (auto* stream : streams_) {
+    numScannedRows += stream->takeNumSkippedRows();
+  }
+  if (numScannedRows == 0) {
     return 0;
   }
   merged->resize(numOutputRows_);
@@ -246,7 +271,7 @@ uint64_t PaimonFieldMergeSplitReader::next(uint64_t size, VectorPtr& output) {
   dwio::common::Mutation mutation;
   mutation.randomSkip = baseReaderOpts_.randomSkip().get();
   output = dwio::common::RowReader::projectColumns(rows, *scanSpec_, &mutation);
-  return numFileRows;
+  return numScannedRows;
 }
 
 RowVector* PaimonFieldMergeSplitReader::ensureMergeVector(

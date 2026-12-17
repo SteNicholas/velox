@@ -61,7 +61,10 @@ class PaimonColumnsCaster {
   }
 
   /// Returns the rows of 'input', a batch of inputType(), that pass the filters
-  /// of the cast columns, in the output type, with the cast columns cast.
+  /// of the cast columns, in the output type, with the cast columns cast. If
+  /// 'input' has one more column than inputType(), the row numbers that
+  /// dwio::common::RowNumberColumnInfo adds, returns it after the output
+  /// columns.
   RowVectorPtr cast(const RowVector& input, memory::MemoryPool* pool) const;
 
  private:

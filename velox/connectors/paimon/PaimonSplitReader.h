@@ -192,13 +192,13 @@ class PaimonSplitReader : public PaimonFileReader {
 
   /// Rebinds the borrowed counters when the reader moves to another data
   /// source.
-  void setRuntimeStats(dwio::common::RuntimeStats& runtimeStats) {
+  virtual void setRuntimeStats(dwio::common::RuntimeStats& runtimeStats) {
     runtimeStats_ = &runtimeStats;
   }
 
-  /// Builds the FileConnectorSplit that reads 'dataFile' of 'paimonSplit'.
-  /// Reader options come from the split of the first file, so every split of
-  /// a Paimon file must come from here.
+  /// Builds the FileConnectorSplit that reads 'dataFile' of 'paimonSplit' to
+  /// the end of the file. Reader options come from the split of the first
+  /// file, so every split of a Paimon file must come from here.
   static std::shared_ptr<connector::FileConnectorSplit> makeFileConnectorSplit(
       const PaimonConnectorSplit& paimonSplit,
       const PaimonDataFile& dataFile);
@@ -209,21 +209,39 @@ class PaimonSplitReader : public PaimonFileReader {
   }
 
   // Returns the row selection of the current file, a bitmap with one bit per
-  // row of the file, set for the rows to return. A file with a row selection
-  // gets no deletion vector reader, so the selection must leave out the rows
-  // its deletion vector deletes. Returns nullptr to return every row the
-  // deletion vector does not delete.
+  // row the metadata of the file counts, set for the rows to return. A file
+  // with a row selection gets no deletion vector reader, so the selection must
+  // leave out the rows its deletion vector deletes. Returns nullptr to return
+  // every row the deletion vector does not delete.
   virtual const uint64_t* rowSelection() const {
     return nullptr;
   }
 
+  // Returns true to skip the current file without opening it, for a file of
+  // which no row is to be returned. next() calls this once per data file, right
+  // before it opens the file.
+  virtual bool skipsCurrentFile() const {
+    return false;
+  }
+
   // Opens a merge stream of each data file, in file order, which reads the
   // merge columns of 'tableHandle' and then 'valueColumns' 'batchSize' rows at
-  // a time with no filters.
+  // a time. Leaves out files that are empty or that the filters skip, so it may
+  // return no stream.
+  //
+  // The streams apply the filters of 'tableHandle' that read only primary keys
+  // that are not partition columns, to skip files, row groups or stripes, and
+  // rows of keys the scan does not return. Their reads add to the stats of the
+  // split, also when the split reads its files again after the merge.
+  //
+  // 'mergeNeedsFilePositions' is true if the merge selects rows by
+  // PaimonMergeStream::fileRow(). Streams that skip rows then read the file
+  // positions.
   std::vector<std::unique_ptr<PaimonMergeStream>> openMergeStreams(
       const PaimonTableHandle& tableHandle,
       const RowTypePtr& valueColumns,
-      uint64_t batchSize);
+      uint64_t batchSize,
+      bool mergeNeedsFilePositions);
 
   // Returns mergeOptions().keepDeletes of the table: whether merges keep the
   // DELETE and UPDATE_BEFORE rows that they pick and that keys with a single

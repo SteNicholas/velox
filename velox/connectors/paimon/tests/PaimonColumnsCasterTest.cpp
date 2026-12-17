@@ -17,6 +17,7 @@
 
 #include <gtest/gtest.h>
 
+#include "velox/common/base/tests/GTestUtils.h"
 #include "velox/type/Filter.h"
 #include "velox/vector/tests/utils/VectorTestBase.h"
 
@@ -113,6 +114,59 @@ TEST_F(PaimonColumnsCasterTest, filterOnlyColumn) {
   EXPECT_FALSE(b->projectOut());
   EXPECT_EQ(b->channel(), 5);
   EXPECT_NE(b->filter(), nullptr);
+}
+
+// A batch that ends with the row numbers that the row reader adds after the
+// columns of inputType() keeps them after the output columns, for the rows that
+// pass the filters.
+TEST_F(PaimonColumnsCasterTest, rowNumbers) {
+  const auto fileBatch = makeFileBatch();
+  const auto input = makeRowVector(
+      {"a", "b", ""},
+      {fileBatch->childAt(0),
+       fileBatch->childAt(1),
+       makeFlatVector<int64_t>({10, 12, 15})});
+  {
+    SCOPED_TRACE("no filter");
+    const auto outputType = ROW({{"a", BIGINT()}, {"b", INTEGER()}});
+    const auto scanSpec = readAll(outputType);
+    const PaimonColumnsCaster caster(castB(), *scanSpec, outputType);
+    test::assertEqualVectors(
+        makeRowVector(
+            {"a", "b", ""},
+            {makeFlatVector<int64_t>({1, 2, 3}),
+             makeFlatVector<int32_t>({4, 1, 6}),
+             makeFlatVector<int64_t>({10, 12, 15})}),
+        caster.cast(*input, pool()));
+  }
+  {
+    SCOPED_TRACE("filter-only column");
+    const auto scanSpec = readAll(ROW({{"a", BIGINT()}, {"b", INTEGER()}}));
+    auto* b = scanSpec->childByName("b");
+    b->setProjectOut(false);
+    b->setFilter(
+        std::make_shared<common::BigintRange>(1, 1, /*nullAllowed=*/false));
+    const PaimonColumnsCaster caster(castB(), *scanSpec, ROW("a", BIGINT()));
+    // 'b' follows the output columns in 'input', and the row numbers follow
+    // 'b'.
+    test::assertEqualVectors(
+        makeRowVector(
+            {"a", ""},
+            {makeFlatVector<int64_t>({2}), makeFlatVector<int64_t>({12})}),
+        caster.cast(*input, pool()));
+  }
+  {
+    SCOPED_TRACE("extra column that is not BIGINT");
+    const auto outputType = ROW({{"a", BIGINT()}, {"b", INTEGER()}});
+    const auto scanSpec = readAll(outputType);
+    const PaimonColumnsCaster caster(castB(), *scanSpec, outputType);
+    const auto invalid = makeRowVector(
+        {"a", "b", ""},
+        {fileBatch->childAt(0),
+         fileBatch->childAt(1),
+         makeFlatVector<int32_t>({10, 12, 15})});
+    VELOX_ASSERT_THROW(caster.cast(*invalid, pool()), "(INTEGER vs. BIGINT)");
+  }
 }
 
 } // namespace

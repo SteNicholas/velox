@@ -38,9 +38,9 @@ namespace facebook::velox::connector::paimon {
 /// DELETE or UPDATE_BEFORE is dropped, as Paimon Java's DropDeleteReader does,
 /// unless the scan reads rowkind or _SEQUENCE_NUMBER, as Paimon Java's
 /// audit_log table keeps such rows. Rows deleted by a deletion vector take no
-/// part. The merged rows then take the filters, sampling and partition values
-/// of the scan. Paimon Java pushes only key filters below its merge, so
-/// filtering merged rows returns the same result.
+/// part. The reads apply the filters that read only primary keys that are not
+/// partition columns, as PaimonMergeSplitReader's merge reads do. The merged
+/// rows then take every filter, sampling and partition values of the scan.
 class PaimonFieldMergeSplitReader : public PaimonSplitReader {
  public:
   PaimonFieldMergeSplitReader(
@@ -59,9 +59,15 @@ class PaimonFieldMergeSplitReader : public PaimonSplitReader {
       const std::shared_ptr<common::ScanSpec>& scanSpec);
 
   /// Merges up to 'size' keys and returns their rows that pass the filters in
-  /// 'output'. Returns the number of file rows merged, which is 0 only at the
-  /// end of the split.
+  /// 'output'. Returns the number of file rows the reads scanned: those merged
+  /// and those the reads dropped by filters or deletion vectors. Returns 0
+  /// only at the end of the split.
   uint64_t next(uint64_t size, VectorPtr& output) override;
+
+  /// Also rebinds the open file streams, which report their reader stats at the
+  /// end of each file. Must be called after setConnectorQueryCtx(), since the
+  /// streams take the query context of this reader.
+  void setRuntimeStats(dwio::common::RuntimeStats& runtimeStats) override;
 
  private:
   // A row of the current key. Holding its batch keeps the row readable after
@@ -76,8 +82,8 @@ class PaimonFieldMergeSplitReader : public PaimonSplitReader {
   };
 
   // Sets the partition values of the scan and opens the file streams, which
-  // read 'batchSize' rows at a time. Returns false if a partition value fails
-  // its filter, so the split returns no row.
+  // read 'batchSize' rows at a time. Returns false if the split returns no
+  // row: a partition value fails its filter, or no file has rows to read.
   bool open(uint64_t batchSize);
 
   // Returns merged_, ready for 'numRows' merged rows. Reuses the vector of the
@@ -131,6 +137,8 @@ class PaimonFieldMergeSplitReader : public PaimonSplitReader {
 
   // Null until the first next().
   std::unique_ptr<TreeOfLosers<PaimonMergeStream>> merge_;
+  // Streams of 'merge_', which owns them.
+  std::vector<PaimonMergeStream*> streams_;
   bool atEnd_{false};
 
   std::vector<KeyRow> keyRows_;

@@ -24,6 +24,19 @@ namespace detail {
 
 /// Creates the batch (non-selective) NIMBLE reader. Defined in
 /// NimbleReader.cpp.
+///
+/// In ColumnMappingMode::kName, matches columns by name, and also the fields of
+/// struct columns and of the structs nested in them. Struct fields that the
+/// file lacks read as nulls. Fields of a struct inside an array or map must be
+/// in file order: the file may have more fields after the requested ones, and
+/// requested fields past the file's last field read as nulls. Any other
+/// difference in field names fails the read.
+///
+/// The requested names and types are the schema of the column selector in the
+/// row reader options, else the file schema in 'options', else the requested
+/// type in the row reader options. With none of them, struct fields that the
+/// file lacks fail the read, and structs inside arrays and maps read as in the
+/// file.
 std::unique_ptr<dwio::common::Reader> createBatchReader(
     const dwio::common::ReaderOptions& options,
     const std::shared_ptr<ReadFile>& readFile,

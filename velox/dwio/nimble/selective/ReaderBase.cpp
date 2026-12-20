@@ -34,7 +34,6 @@
 #include "velox/dwio/nimble/common/SchemaUtils.h"
 #include "velox/dwio/nimble/encodings/SharedDictionaryEncoding.h"
 #include "velox/dwio/nimble/tablet/Constants.h"
-#include "velox/functions/lib/string/StringImpl.h"
 
 namespace facebook::nimble {
 
@@ -216,35 +215,6 @@ TypePtr renameColumnsByFieldId(
       options.fieldIds(),
       options.requireFieldIds(),
       fileName);
-}
-
-// Returns 'type' with the field names of every ROW in it in lowercase, as the
-// DWRF reader reads file column names when ReaderOptions asks for it. Map keys
-// are data, not names, so they keep their case.
-TypePtr lowerCaseFieldNames(const TypePtr& type) {
-  switch (type->kind()) {
-    case TypeKind::ROW: {
-      const auto& rowType = type->asRow();
-      std::vector<std::string> names;
-      std::vector<TypePtr> children;
-      names.reserve(rowType.size());
-      children.reserve(rowType.size());
-      for (column_index_t i = 0; i < rowType.size(); ++i) {
-        names.push_back(
-            functions::stringImpl::utf8StrToLowerCopy(rowType.nameOf(i)));
-        children.push_back(lowerCaseFieldNames(rowType.childAt(i)));
-      }
-      return ROW(std::move(names), std::move(children));
-    }
-    case TypeKind::ARRAY:
-      return ARRAY(lowerCaseFieldNames(type->childAt(0)));
-    case TypeKind::MAP:
-      return MAP(
-          lowerCaseFieldNames(type->childAt(0)),
-          lowerCaseFieldNames(type->childAt(1)));
-    default:
-      return type;
-  }
 }
 
 TypePtr getFileSchema(

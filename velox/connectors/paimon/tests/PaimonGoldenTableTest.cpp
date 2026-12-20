@@ -27,12 +27,13 @@
 
 #include "velox/common/encode/Base64.h"
 #include "velox/connectors/ConnectorRegistry.h"
+#include "velox/connectors/common/FileConfig.h"
 #include "velox/connectors/paimon/PaimonColumnHandle.h"
 #include "velox/connectors/paimon/PaimonConnector.h"
 #include "velox/connectors/paimon/PaimonConnectorSplit.h"
 #include "velox/connectors/paimon/PaimonTableHandle.h"
 #include "velox/dwio/common/tests/utils/DataFiles.h"
-#include "velox/dwio/nimble/selective/SelectiveNimbleReader.h"
+#include "velox/dwio/nimble/reader/NimbleReaderFactory.h"
 #include "velox/dwio/orc/reader/OrcReader.h"
 #include "velox/exec/tests/utils/AssertQueryBuilder.h"
 #include "velox/exec/tests/utils/HiveConnectorTestBase.h"
@@ -295,7 +296,7 @@ class PaimonGoldenTableTest : public exec::test::HiveConnectorTestBase {
  protected:
   void SetUp() override {
     HiveConnectorTestBase::SetUp();
-    nimble::registerSelectiveNimbleReaderFactory();
+    nimble::registerNimbleReaderFactory();
     orc::registerOrcReaderFactory();
     auto connector = PaimonConnectorFactory().newConnector(
         kPaimonConnectorId,
@@ -307,13 +308,13 @@ class PaimonGoldenTableTest : public exec::test::HiveConnectorTestBase {
   void TearDown() override {
     ConnectorRegistry::global().erase(kPaimonConnectorId);
     orc::unregisterOrcReaderFactory();
-    nimble::unregisterSelectiveNimbleReaderFactory();
+    nimble::unregisterNimbleReaderFactory();
     HiveConnectorTestBase::TearDown();
   }
 
   // Reads all columns of 'golden' with Velox and compares the rows, and the
   // order of the entries of their maps, with what Paimon Java read.
-  void assertGoldenRows(const GoldenTable& golden) {
+  void assertGoldenRows(const GoldenTable& golden, bool selective) {
     connector::ColumnHandleMap assignments;
     for (column_index_t i = 0; i < golden.rowType->size(); ++i) {
       const auto& name = golden.rowType->nameOf(i);
@@ -331,9 +332,14 @@ class PaimonGoldenTableTest : public exec::test::HiveConnectorTestBase {
                           .assignments(assignments)
                           .endTableScan()
                           .planNode();
-    const auto result = exec::test::AssertQueryBuilder(plan)
-                            .splits(golden.splits)
-                            .copyResults(pool());
+    const auto result =
+        exec::test::AssertQueryBuilder(plan)
+            .connectorSessionProperty(
+                kPaimonConnectorId,
+                connector::FileConfig::kSelectiveNimbleReaderEnabledSession,
+                selective ? "true" : "false")
+            .splits(golden.splits)
+            .copyResults(pool());
     EXPECT_TRUE(
         exec::test::assertEqualResults(
             golden.expectedRows,
@@ -413,8 +419,10 @@ TEST_F(PaimonGoldenTableTest, javaTables) {
       "aggregation_evolved_nimble",
   };
   for (const auto& name : cases) {
-    SCOPED_TRACE(name);
-    assertGoldenRows(readGoldenTable(name));
+    for (const bool selective : {true, false}) {
+      SCOPED_TRACE(fmt::format("{}, selective {}", name, selective));
+      assertGoldenRows(readGoldenTable(name), selective);
+    }
   }
 }
 

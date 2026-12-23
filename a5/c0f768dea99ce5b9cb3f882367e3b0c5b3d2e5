@@ -1,0 +1,49 @@
+velox/dwio/nimble/reader/NimbleReader.cpp
+  s_7b7ea9b06ae2fe::t_00eddf8d6c26eb 415,490,574
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 370-374,380-384,393-412,481-482,486
+  s_db5b6e685fee03::t_900342b53e6ea2 478-480,483-485,487-489
+  s_db5b6e685fee03::t_3b1eb1979770a9 510-513
+  s_db5b6e685fee03::t_827089596a586d 573
+  s_db5b6e685fee03::t_4d57fc3dbed991 18,20-22,25,39-40,102,239-240,285
+  s_db5b6e685fee03::t_ee029d243f9048 250-284,286-369,375-379,385-392,413-414
+velox/dwio/nimble/tests/BatchReaderTest.cpp
+  s_db5b6e685fee03::t_b7d181dd877b74 9552-9587,9589-9606,9614-9617,9656-9658
+  s_db5b6e685fee03::t_f5d264f62071a0 78
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 9607-9613,9618-9655
+  s_db5b6e685fee03::t_c2e40d93dcf5a4 9588
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a5c0f768dea99ce5b9cb3f882367e3b0c5b3d2e5",
+  "prompts": {},
+  "sessions": {
+    "s_7b7ea9b06ae2fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f869476f-4600-4bf5-aa53-7031ea38df59",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_db5b6e685fee03": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3082eaba-3c41-48fa-8639-3898fc6f8999",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  },
+  "trace_turns": {
+    "t_3b1eb1979770a9": 1,
+    "t_4d57fc3dbed991": 1,
+    "t_827089596a586d": 1,
+    "t_900342b53e6ea2": 1,
+    "t_b7d181dd877b74": 1,
+    "t_c2e40d93dcf5a4": 1,
+    "t_ee029d243f9048": 1,
+    "t_f5d264f62071a0": 1,
+    "t_f7b95606f7258c": 1
+  }
+}

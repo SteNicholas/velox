@@ -1,0 +1,57 @@
+velox/connectors/paimon/tests/PaimonGoldenTableTest.cpp
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 30,36,298,308,312-315,333-340,400-403
+velox/dwio/nimble/reader/NimbleReader.cpp
+  s_7b7ea9b06ae2fe::t_00eddf8d6c26eb 397,472,563
+  s_db5b6e685fee03::t_ee029d243f9048 321-323,328-329,334-335,364,367-368,370,372-377,396
+  s_db5b6e685fee03::t_4d57fc3dbed991 19,21,37-38,98,281-282
+  s_db5b6e685fee03::t_3b1eb1979770a9 492-495
+  s_db5b6e685fee03::t_827089596a586d 562
+  s_db5b6e685fee03::t_900342b53e6ea2 460-462,464-465
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 378-379,385,389-390,463,466
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 18,75,145-173,236-252,292-320,324-327,330-333,336-363,365-366,369,371,380-384,386-388,391-395,467-471,539-545
+velox/dwio/nimble/docs/develop/nimble_selective_reader.rst
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 63-71
+velox/connectors/paimon/tests/CMakeLists.txt
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 171
+velox/dwio/nimble/tests/BatchReaderTest.cpp
+  s_db5b6e685fee03::t_b7d181dd877b74 9568-9569,9602,9623-9624,9626,9723-9724
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 71,9555-9567,9570-9601,9603-9622,9625,9627-9712,9716-9722
+  s_db5b6e685fee03::t_f5d264f62071a0 79
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 9713-9715
+  s_7b7ea9b06ae2fe::t_2741a94f9a5502 9553-9554
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "31991519e346d10babbc0053d577af9720ac0374",
+  "prompts": {},
+  "sessions": {
+    "s_7b7ea9b06ae2fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f869476f-4600-4bf5-aa53-7031ea38df59",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_db5b6e685fee03": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3082eaba-3c41-48fa-8639-3898fc6f8999",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  },
+  "trace_turns": {
+    "t_0d69b5c5f2eb7a": 6,
+    "t_3b1eb1979770a9": 1,
+    "t_4d57fc3dbed991": 1,
+    "t_827089596a586d": 1,
+    "t_900342b53e6ea2": 1,
+    "t_b7d181dd877b74": 1,
+    "t_ee029d243f9048": 1,
+    "t_f5d264f62071a0": 1,
+    "t_f7b95606f7258c": 1
+  }
+}

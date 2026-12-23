@@ -1,0 +1,298 @@
+velox/dwio/common/MetadataFilter.h
+  s_4578f4c2135e8b::t_52dabe3448f087 49-54
+velox/connectors/paimon/PaimonMergeStream.h
+  h_f0a0fbe8c9b934 56-65,83-85,94,124,127-129,195-197,209-212,214,216,230,234-235,239-240,242,244,246
+  s_3302f63fc97dc3::t_bd5cdb41fa4cd2 79,82,93,204-205,207-208,215,231-233,243,245
+  s_3302f63fc97dc3::t_3442d1ea11bdd4 161-167,262
+  s_3302f63fc97dc3::t_3bdb2e9ee5ea26 80-81,92,125,130,206,247
+  s_3302f63fc97dc3::t_85713ed1d79614 86,260-261
+  s_7a169fbabc55f9::t_f6e0caa0cc525a 87,202
+velox/docs/monitoring/stats.rst
+  s_aa7e31de9f8ffd::t_f64a6b6b9b735c 625-626,628-630
+  s_3302f63fc97dc3::t_19f001fa35e8b6 592-603,611-612,615,623-624
+  s_e38e4bfcb40545::t_d277225c2684ec 616-618
+  h_f0a0fbe8c9b934 604-610,613-614,627,631-632
+  s_3302f63fc97dc3::t_fd4cdf7109e8da 643-645,651
+  s_7a169fbabc55f9::t_d8cc97b2b41f29 652-653
+  s_41c5628dc9b74d::t_6bf3f80110e9a2 619-622
+velox/connectors/common/FileSplitReader.h
+  s_3302f63fc97dc3::t_eaea362e638ffc 362-366
+velox/connectors/paimon/PaimonDataFileMeta.h
+  s_3302f63fc97dc3::t_19f001fa35e8b6 99
+velox/connectors/paimon/PaimonMergeStream.cpp
+  s_3302f63fc97dc3::t_3442d1ea11bdd4 250-251,403,426-428,436-442
+  s_3302f63fc97dc3::t_f006efb0cceda1 223,233,236,245-246,414,451,467-473
+  s_3302f63fc97dc3::t_6abde2734aef30 415
+  s_3302f63fc97dc3::t_3bdb2e9ee5ea26 222,232,429,466
+  h_f0a0fbe8c9b934 19,25,134-135,138-162,210-214,224,234,393-395,410-413,416-420,422-425,435,443,446-448,452,455-465,474-475,499-501,503,506-511,514-515,519-531
+  s_7a169fbabc55f9::t_4369ca83b07edc 41-43
+  s_2c67b5a0de26b2::t_91547930e7035b 247-249
+  s_aa7e31de9f8ffd::t_f64a6b6b9b735c 431-434,516-518
+  s_e38e4bfcb40545::t_ba9da793dcf6be 453-454
+  s_41c5628dc9b74d::t_503e42532be493 18
+  s_41c5628dc9b74d::t_6ef00a76ec4e16 136-137
+velox/dwio/common/tests/utils/E2EFilterTestBase.cpp
+  s_aa7e31de9f8ffd::t_d12d875d5a2655 874,1079
+velox/connectors/paimon/tests/PaimonMergeStreamTest.cpp
+  s_3302f63fc97dc3::t_8b42d60b3149cd 443-445,602-608,610-616,648-654,680-686,688-694,735-741,743-749
+  s_3302f63fc97dc3::t_3bdb2e9ee5ea26 225,278,442,446-447,478,487
+  s_3302f63fc97dc3::t_fd4cdf7109e8da 499-500
+  s_aa7e31de9f8ffd::t_d12d875d5a2655 538-543,552
+  s_3302f63fc97dc3::t_960c423f5dca4b 425-426,438
+  s_aa7e31de9f8ffd::t_f64a6b6b9b735c 440,501,507-509,518-533,537,545,553-554,556,559,561-570
+  s_3302f63fc97dc3::t_1b2cc4b3bf5198 223-224,227,229,279,390-393,448-477,479-486,488-494
+  s_4578f4c2135e8b::t_23c44ee444d892 367-368
+  s_3302f63fc97dc3::t_39665dccbed9a1 495-498,502-506,510-517,546-551,555,557-558,560
+  s_aa7e31de9f8ffd::t_903e3d0f962aee 441
+  h_f0a0fbe8c9b934 40-41,222,226,228,230-231,249,256,258,262,280,348-359,362-366,369-372,375-378,389,399,402-403,410,413-414,416,422,601,609,647,679,687,734,742
+  s_4578f4c2135e8b::t_a1c4219a8de9a4 406-407,415,419-421,423-424,428-437,439
+  s_41c5628dc9b74d::t_6bf3f80110e9a2 360-361
+  s_41c5628dc9b74d::t_6ef00a76ec4e16 214-216,373-374,777-792
+velox/connectors/paimon/PaimonMergeSplitReader.h
+  s_3302f63fc97dc3::t_7b5032122e408b 37-41
+  s_3302f63fc97dc3::t_fb3b3f19e7c094 66-67,76-77
+  s_3302f63fc97dc3::t_834c15c138fb10 35-36
+velox/connectors/common/FileSplitReader.cpp
+  s_3302f63fc97dc3::t_eaea362e638ffc 263,420-425
+  s_3302f63fc97dc3::t_b4bd17b9007029 21
+velox/connectors/paimon/PaimonMergeSplitReader.cpp
+  s_3302f63fc97dc3::t_fb3b3f19e7c094 196-199,208-210,213,218-230,232
+  s_3302f63fc97dc3::t_fd4cdf7109e8da 211-212
+  s_7a169fbabc55f9::t_75d6d0fc3cf182 18
+  h_f0a0fbe8c9b934 202-203,207
+  s_7a169fbabc55f9::t_f9a0e39c8ed4c0 248-254
+velox/connectors/paimon/PaimonSplitReader.cpp
+  s_3302f63fc97dc3::t_3442d1ea11bdd4 780
+  s_e38e4bfcb40545::t_c07683ab8fa28a 31
+  s_7a169fbabc55f9::t_814bc560b2fab1 418,813
+  s_3302f63fc97dc3::t_ebd02dd0c55d36 43,179-199,202-203,218,233-234,242-246,249,253-254,265-269,272-276,289,300,304,311,319,334,356,370,404,412-414,419-420,423-426,429-435,438-440
+  s_7a169fbabc55f9::t_f9a0e39c8ed4c0 814-817
+  s_e38e4bfcb40545::t_fb9fabbc08232d 201,204-205,207-217,220-221,223-232,235,256-263,270-271
+  s_7a169fbabc55f9::t_12d41800e11926 352-355
+  s_3302f63fc97dc3::t_1f62a45d35ade6 18,695-696,706-708,721-723,728,731,733,754,779,782-784,786-787,806
+  s_3302f63fc97dc3::t_d3f2a73c801a14 618-620,644-650,864-865
+  s_4578f4c2135e8b::t_8ec920953ed04d 239,396-399,403,408,410-411,747-748,753,755-757
+  s_3302f63fc97dc3::t_3bdb2e9ee5ea26 729,742,752,781,785,805
+  s_3302f63fc97dc3::t_873795892bdcd4 400-402,427-428,758-762,764-774
+  s_e38e4bfcb40545::t_3d2ad242f9bc4e 357-360,362-364
+  s_3302f63fc97dc3::t_8f1125e797b36f 791-793
+  s_4578f4c2135e8b::t_098ebb59a596ed 361,366-369,371-378
+  s_e38e4bfcb40545::t_3d054c43ad994d 236-238,241,247-248,250-252,255,264
+  s_7a169fbabc55f9::t_5b829e45dc956c 415-417,421-422,436-437,441-442,718,788-790
+  h_f0a0fbe8c9b934 19-20,27,29,33-35,40-42,277-288,290-299,301-303,305-310,312-318,320-333,335-351,365,379-380,387-390,394-395,622-626,694,705,709-714,730,732,734-735,737-738,740,746,750-751,777-778,807
+  s_e38e4bfcb40545::t_689b4741d0c6c1 381,391,409,443-444
+  s_41c5628dc9b74d::t_6ef00a76ec4e16 200,206,219,222,240,382-386,392-393,405-407,724-727
+velox/connectors/paimon/tests/PaimonConnectorTest.cpp
+  s_3302f63fc97dc3::t_856ec160de7971 252,260
+  s_4578f4c2135e8b::t_c7651445e020cb 3961,3976
+  s_7a169fbabc55f9::t_6ed348aa86ea3a 4158-4160,6616-6618
+  s_a94d6af4fba77a::t_20b5640e2f2f02 5439-5456,5458-5479,5481,5483-5489,5492-5533,6041,6065
+  s_a94d6af4fba77a::t_4d99b0852a492b 5490-5491
+  s_3302f63fc97dc3::t_6a713c6572b134 3962,3964-3975,3977-4145
+  s_4578f4c2135e8b::t_8fef5dc804c977 267,4146,7396-7398,7404-7405,7413-7416,7452-7459
+  s_3302f63fc97dc3::t_453fe7e43a57bb 3877-3880,3892,3898-3900,3904-3907,3909,3912,3932-3934
+  h_f0a0fbe8c9b934 24,613-615,624,641-642,644-646,650-652,654-655,3812,3960,5314-5316,5322,5326-5336,5338-5344,5346-5363,5365-5384,5388-5391,5393-5394,5399-5400,5404-5437,5659-5683,5685,5693-5705
+  s_a94d6af4fba77a::t_11d541bb6e0fab 616,625,662-663,665-672
+  s_3302f63fc97dc3::t_3f94238b5206f2 4425-4428
+  s_2c67b5a0de26b2::t_31d8d6268a842e 5385-5387
+  s_3302f63fc97dc3::t_627d0e606fd665 4149
+  s_3302f63fc97dc3::t_3220a4144b6792 4833-4835,4838-4844,4846-4860,4875-4891
+  s_aa7e31de9f8ffd::t_f64a6b6b9b735c 563-577,4198,6676-6677
+  s_2c67b5a0de26b2::t_d6ee70bb23b9e5 4489-4498,4502-4505,4621-4622,4625,4632,4658,4825,4828
+  s_3302f63fc97dc3::t_3b4f12b4373ea2 3875-3876,3883-3891,3893-3897,3901-3903,3908,3910-3911,3913-3917,3922-3931,3935-3958
+  s_3302f63fc97dc3::t_36d6878caff170 6159-6161,6171-6179,6187,6191-6209,6222-6251
+  s_a94d6af4fba77a::t_2322f960ab3aa8 264,5438,5534
+  s_7a169fbabc55f9::t_28a0f11425c88d 5364
+  s_7a169fbabc55f9::t_ff5c526dac2c1a 251
+  s_3302f63fc97dc3::t_9af47f8f6dc513 5987-5989,6042-6064
+  s_3302f63fc97dc3::t_5466c9da8f4558 6609-6615,6619-6675,6678-6681
+  s_aa7e31de9f8ffd::t_59b3c053190b15 5337
+  s_3302f63fc97dc3::t_3832cce5f1cc19 4407-4409,4415-4423,4429-4452,4459-4478
+  s_a94d6af4fba77a::t_5b77d57dae487b 5323,5392,5401
+  s_a94d6af4fba77a::t_3710bac37dbdab 674,679,3813,5317,5706
+  s_4578f4c2135e8b::t_520693e7ad7fd3 261-263,265-266
+  s_4578f4c2135e8b::t_aa6b96e7358999 269-270,276-277,279-282,5656-5658,5684,5686-5692
+  s_3302f63fc97dc3::t_1ab78a5a22573a 4150-4157,4161-4197,4199-4204
+  s_a94d6af4fba77a::t_e8be4a315e4de7 5655
+  s_e38e4bfcb40545::t_aa792031be589b 268,3959,4147-4148
+  s_3302f63fc97dc3::t_9fb040c1d911c7 4957-4958,4974,5000-5026
+  s_3302f63fc97dc3::t_7d6ce33320b519 3963
+  s_3302f63fc97dc3::t_7b5032122e408b 3918-3921
+  s_41c5628dc9b74d::t_00dbfc8f2966b6 4679-4681
+  s_41c5628dc9b74d::t_6bf3f80110e9a2 284-290
+  s_41c5628dc9b74d::t_6ef00a76ec4e16 207-210,271-275,278,283,617-618,626,639-640,643,647-649,653,656,664,673,1486-1487,3816-3817,3819-3821,4485-4486,4507-4508,4511-4512,4521-4532,4539-4545,4561,4567-4568,4641-4642,4651-4652,4659-4678,4682-4683
+velox/connectors/paimon/PaimonFieldMergeSplitReader.cpp
+  s_3302f63fc97dc3::t_73e3c6b9b46c92 210-212
+  h_f0a0fbe8c9b934 159-161
+  s_3302f63fc97dc3::t_380ee48a53264a 158,163-166,188,207,213-220,229
+  s_3302f63fc97dc3::t_fb3b3f19e7c094 162
+  s_3302f63fc97dc3::t_fd4cdf7109e8da 167-168
+velox/connectors/paimon/PaimonSplitReader.h
+  s_3302f63fc97dc3::t_e46fd9294b7231 133-135,154-159,167-169,174-175
+  h_f0a0fbe8c9b934 146-149,162-166,173
+velox/connectors/paimon/PaimonFieldMergeSplitReader.h
+  s_4578f4c2135e8b::t_59462e99b68efc 35-37
+  s_3302f63fc97dc3::t_380ee48a53264a 56-58,110-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "7f4e66de55540ce2aac754cded6ed58618e073d7",
+  "prompts": {},
+  "humans": {
+    "h_f0a0fbe8c9b934": {
+      "author": "子懿 <ziyi.jxf@antgroup.com>"
+    }
+  },
+  "sessions": {
+    "s_2c67b5a0de26b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "879d7e4f-c5de-4503-9741-e6f0f5cde5b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    },
+    "s_3302f63fc97dc3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d2e2336-ff2c-479c-8e4a-41ab57399532",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    },
+    "s_41c5628dc9b74d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85e3fc97-7959-4f58-b86f-b5528b8d46f5",
+        "model": "unknown"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    },
+    "s_4578f4c2135e8b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "334880f0-8cea-4a12-854f-7cd128e53a05",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    },
+    "s_7a169fbabc55f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "456c8cbd-85b7-458d-a961-bb37fecfb409",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    },
+    "s_a94d6af4fba77a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14dce63e-654f-43e0-90bf-9c3fea0e8054",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    },
+    "s_aa7e31de9f8ffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0660becb-4f7b-4a38-8262-9b4f890f17c3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_e38e4bfcb40545": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3679e376-8ec6-47e3-a4d6-1de303617c95",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_00dbfc8f2966b6": 1,
+    "t_098ebb59a596ed": 2,
+    "t_11d541bb6e0fab": 3,
+    "t_12d41800e11926": 3,
+    "t_19f001fa35e8b6": 5,
+    "t_1ab78a5a22573a": 5,
+    "t_1b2cc4b3bf5198": 5,
+    "t_1f62a45d35ade6": 5,
+    "t_20b5640e2f2f02": 3,
+    "t_2322f960ab3aa8": 1,
+    "t_23c44ee444d892": 2,
+    "t_28a0f11425c88d": 3,
+    "t_2ebb8bd44af048": 5,
+    "t_31d8d6268a842e": 2,
+    "t_3220a4144b6792": 5,
+    "t_3442d1ea11bdd4": 9,
+    "t_36d6878caff170": 5,
+    "t_380ee48a53264a": 9,
+    "t_3832cce5f1cc19": 5,
+    "t_39665dccbed9a1": 9,
+    "t_3b4f12b4373ea2": 5,
+    "t_3bdb2e9ee5ea26": 9,
+    "t_3d054c43ad994d": 1,
+    "t_3d2ad242f9bc4e": 1,
+    "t_3f94238b5206f2": 5,
+    "t_4369ca83b07edc": 3,
+    "t_453fe7e43a57bb": 12,
+    "t_4d99b0852a492b": 3,
+    "t_503e42532be493": 1,
+    "t_52dabe3448f087": 2,
+    "t_5466c9da8f4558": 9,
+    "t_59462e99b68efc": 2,
+    "t_59b3c053190b15": 1,
+    "t_5b77d57dae487b": 1,
+    "t_5b829e45dc956c": 5,
+    "t_689b4741d0c6c1": 1,
+    "t_6a713c6572b134": 5,
+    "t_6bf3f80110e9a2": 1,
+    "t_6ed348aa86ea3a": 5,
+    "t_6ef00a76ec4e16": 1,
+    "t_73e3c6b9b46c92": 12,
+    "t_75d6d0fc3cf182": 5,
+    "t_7b5032122e408b": 5,
+    "t_7d6ce33320b519": 5,
+    "t_814bc560b2fab1": 5,
+    "t_834c15c138fb10": 5,
+    "t_856ec160de7971": 5,
+    "t_85713ed1d79614": 9,
+    "t_873795892bdcd4": 5,
+    "t_8b42d60b3149cd": 5,
+    "t_8ec920953ed04d": 2,
+    "t_8f1125e797b36f": 5,
+    "t_8fef5dc804c977": 1,
+    "t_91547930e7035b": 2,
+    "t_960c423f5dca4b": 5,
+    "t_9af47f8f6dc513": 5,
+    "t_9f4a1efba90312": 2,
+    "t_9fb040c1d911c7": 5,
+    "t_a1c4219a8de9a4": 2,
+    "t_aa6b96e7358999": 2,
+    "t_aa792031be589b": 1,
+    "t_b4bd17b9007029": 5,
+    "t_ba9da793dcf6be": 1,
+    "t_bd5cdb41fa4cd2": 5,
+    "t_c07683ab8fa28a": 1,
+    "t_c7651445e020cb": 1,
+    "t_d12d875d5a2655": 4,
+    "t_d277225c2684ec": 1,
+    "t_d3f2a73c801a14": 5,
+    "t_d6ee70bb23b9e5": 2,
+    "t_d8cc97b2b41f29": 3,
+    "t_e46fd9294b7231": 5,
+    "t_eaea362e638ffc": 5,
+    "t_ebd02dd0c55d36": 5,
+    "t_f006efb0cceda1": 5,
+    "t_f61a3ef72427d8": 8,
+    "t_f64a6b6b9b735c": 4,
+    "t_f6e0caa0cc525a": 7,
+    "t_f9a0e39c8ed4c0": 5,
+    "t_fb3b3f19e7c094": 5,
+    "t_fb9fabbc08232d": 1,
+    "t_fd4cdf7109e8da": 9,
+    "t_ff5c526dac2c1a": 7
+  }
+}

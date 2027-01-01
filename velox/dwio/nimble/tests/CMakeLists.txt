@@ -239,3 +239,22 @@ target_link_libraries(
   Folly::folly
   Folly::follybenchmark
 )
+
+# Query tests use the execution engine, which minimal DWIO builds disable.
+if(VELOX_ENABLE_EXEC AND VELOX_BUILD_TEST_UTILS)
+  add_executable(
+    nimble_name_mapping_query_test
+    NameMappingQueryTest.cpp
+    ../../../exec/tests/Main.cpp
+  )
+  target_link_libraries(
+    nimble_name_mapping_query_test
+    nimble_velox_reader_factory
+    nimble_common_file_writer
+    velox_exec_test_lib
+    velox_hive_connector
+    velox_vector_test_lib
+    gtest
+  )
+  add_test(nimble_name_mapping_query_test nimble_name_mapping_query_test)
+endif()

@@ -38,6 +38,11 @@ velox::TypePtr convertToVeloxType(const Type& type);
 
 std::shared_ptr<const Type> convertToNimbleType(const velox::Type& type);
 
+/// Returns `type` with the field names of every ROW in it in lowercase, as the
+/// DWRF reader reads file column names when ReaderOptions asks for it. Map keys
+/// are data, not names, so they keep their case.
+velox::TypePtr withLowerCaseFieldNames(const velox::TypePtr& type);
+
 /// Returns the key kind of a Hybrid FlatMap for a MAP column whose keys are of
 /// `keyType`, one that HybridFlatMap::supportedKeyKind() accepts. Throws
 /// NimbleUserError when Hybrid FlatMap does not support keys of that type. The

@@ -26,6 +26,7 @@
 #include "velox/dwio/nimble/common/Exceptions.h"
 #include "velox/dwio/nimble/common/HybridFlatMap.h"
 #include "velox/dwio/nimble/common/SchemaBuilder.h"
+#include "velox/functions/lib/string/StringImpl.h"
 
 namespace facebook::nimble {
 
@@ -510,6 +511,33 @@ std::shared_ptr<const Type> convertToNimbleType(const velox::Type& type) {
   SchemaBuilder builder;
   convertToNimbleType(builder, type);
   return SchemaReader::getSchema(builder.schemaNodes());
+}
+
+velox::TypePtr withLowerCaseFieldNames(const velox::TypePtr& type) {
+  switch (type->kind()) {
+    case velox::TypeKind::ROW: {
+      const auto& rowType = type->asRow();
+      std::vector<std::string> names;
+      std::vector<velox::TypePtr> children;
+      names.reserve(rowType.size());
+      children.reserve(rowType.size());
+      for (velox::column_index_t i = 0; i < rowType.size(); ++i) {
+        names.push_back(
+            velox::functions::stringImpl::utf8StrToLowerCopy(
+                rowType.nameOf(i)));
+        children.push_back(withLowerCaseFieldNames(rowType.childAt(i)));
+      }
+      return velox::ROW(std::move(names), std::move(children));
+    }
+    case velox::TypeKind::ARRAY:
+      return velox::ARRAY(withLowerCaseFieldNames(type->childAt(0)));
+    case velox::TypeKind::MAP:
+      return velox::MAP(
+          withLowerCaseFieldNames(type->childAt(0)),
+          withLowerCaseFieldNames(type->childAt(1)));
+    default:
+      return type;
+  }
 }
 
 ScalarKind hybridFlatMapKeyKind(const velox::Type& keyType) {

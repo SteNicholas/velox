@@ -63,7 +63,14 @@ add_library(
   StripeRange.h
   OrderedRanges.h
 )
-target_link_libraries(nimble_velox_common nimble_common velox_type Folly::folly fmt::fmt)
+target_link_libraries(
+  nimble_velox_common
+  nimble_common
+  velox_functions_string
+  velox_type
+  Folly::folly
+  fmt::fmt
+)
 
 add_library(nimble_velox_hybrid_flat_map HybridFlatMap.cpp HybridFlatMap.h)
 target_link_libraries(

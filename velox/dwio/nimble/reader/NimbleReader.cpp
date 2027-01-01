@@ -554,7 +554,7 @@ RowTypePtr readFileType(
   const facebook::nimble::BatchReader reader(
       tabletReader, options.memoryPool());
   return options.fileColumnNamesReadAsLowerCase()
-      ? asRowType(facebook::nimble::lowerCaseFieldNames(reader.type()))
+      ? asRowType(facebook::nimble::withLowerCaseFieldNames(reader.type()))
       : reader.type();
 }
 

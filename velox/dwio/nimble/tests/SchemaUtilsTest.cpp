@@ -26,6 +26,7 @@
 #include <memory>
 #include <string_view>
 #include <vector>
+#include "velox/common/base/tests/GTestUtils.h"
 #include "velox/common/memory/Memory.h"
 #include "velox/dwio/nimble/common/HybridFlatMap.h"
 #include "velox/dwio/nimble/common/SchemaBuilder.h"
@@ -878,6 +879,46 @@ TEST(SchemaUtilsTest, convertVeloxRowToNimble) {
   EXPECT_EQ(
       ScalarKind::Double,
       row.childAt(1)->asScalar().scalarDescriptor().scalarKind());
+}
+
+// Lowercases the field names at every level, non-ASCII letters included, and
+// keeps the types and the order of the fields.
+TEST(SchemaUtilsTest, withLowerCaseFieldNames) {
+  // Types without field names stay the same.
+  for (const auto& type : std::vector<velox::TypePtr>{
+           velox::BIGINT(),
+           velox::DECIMAL(10, 2),
+           velox::ARRAY(velox::VARCHAR()),
+           velox::MAP(velox::VARCHAR(), velox::BIGINT()),
+           velox::ROW({})}) {
+    VELOX_EXPECT_EQ_TYPES(withLowerCaseFieldNames(type), type);
+  }
+
+  VELOX_EXPECT_EQ_TYPES(
+      withLowerCaseFieldNames(
+          velox::ROW({
+              {"ColB", velox::BIGINT()},
+              {"cola", velox::VARCHAR()},
+              {"\u00C9T\u00C9", velox::DOUBLE()},
+              {"Struct",
+               velox::ROW("Inner", velox::ROW("LEAF", velox::INTEGER()))},
+              {"Array", velox::ARRAY(velox::ROW("Element", velox::REAL()))},
+              {"Map",
+               velox::MAP(
+                   velox::ROW("KeyField", velox::BIGINT()),
+                   velox::ARRAY(velox::ROW("ValueField", velox::BIGINT())))},
+          })),
+      velox::ROW({
+          {"colb", velox::BIGINT()},
+          {"cola", velox::VARCHAR()},
+          {"\u00E9t\u00E9", velox::DOUBLE()},
+          {"struct", velox::ROW("inner", velox::ROW("leaf", velox::INTEGER()))},
+          {"array", velox::ARRAY(velox::ROW("element", velox::REAL()))},
+          {"map",
+           velox::MAP(
+               velox::ROW("keyfield", velox::BIGINT()),
+               velox::ARRAY(velox::ROW("valuefield", velox::BIGINT())))},
+      }));
 }
 
 TEST(SchemaUtilsTest, hybridFlatMapKeyKind) {

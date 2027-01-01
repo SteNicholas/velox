@@ -513,7 +513,7 @@ std::shared_ptr<const Type> convertToNimbleType(const velox::Type& type) {
   return SchemaReader::getSchema(builder.schemaNodes());
 }
 
-velox::TypePtr lowerCaseFieldNames(const velox::TypePtr& type) {
+velox::TypePtr withLowerCaseFieldNames(const velox::TypePtr& type) {
   switch (type->kind()) {
     case velox::TypeKind::ROW: {
       const auto& rowType = type->asRow();
@@ -525,16 +525,16 @@ velox::TypePtr lowerCaseFieldNames(const velox::TypePtr& type) {
         names.push_back(
             velox::functions::stringImpl::utf8StrToLowerCopy(
                 rowType.nameOf(i)));
-        children.push_back(lowerCaseFieldNames(rowType.childAt(i)));
+        children.push_back(withLowerCaseFieldNames(rowType.childAt(i)));
       }
       return velox::ROW(std::move(names), std::move(children));
     }
     case velox::TypeKind::ARRAY:
-      return velox::ARRAY(lowerCaseFieldNames(type->childAt(0)));
+      return velox::ARRAY(withLowerCaseFieldNames(type->childAt(0)));
     case velox::TypeKind::MAP:
       return velox::MAP(
-          lowerCaseFieldNames(type->childAt(0)),
-          lowerCaseFieldNames(type->childAt(1)));
+          withLowerCaseFieldNames(type->childAt(0)),
+          withLowerCaseFieldNames(type->childAt(1)));
     default:
       return type;
   }

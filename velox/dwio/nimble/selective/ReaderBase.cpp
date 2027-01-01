@@ -225,7 +225,7 @@ TypePtr getFileSchema(
   // Lowercases before renaming by position or field ID, as the DWRF reader
   // does.
   const auto fileSchema = options.fileColumnNamesReadAsLowerCase()
-      ? lowerCaseFieldNames(convertedSchema)
+      ? withLowerCaseFieldNames(convertedSchema)
       : convertedSchema;
   if (options.columnMappingMode() == dwio::common::ColumnMappingMode::kName ||
       !options.fileSchema()) {

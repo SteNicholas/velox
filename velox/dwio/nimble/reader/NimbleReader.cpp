@@ -231,9 +231,11 @@ bool hasUnprojectedFieldFilter(const common::ScanSpec& spec, bool isRoot) {
     if (childSpec->isConstant()) {
       continue;
     }
-    if (childSpec->projectOut()
-            ? hasUnprojectedFieldFilter(*childSpec, /*isRoot=*/false)
-            : !isRoot && childSpec->hasFilter()) {
+    if (childSpec->projectOut()) {
+      if (hasUnprojectedFieldFilter(*childSpec, /*isRoot=*/false)) {
+        return true;
+      }
+    } else if (!isRoot && childSpec->hasFilter()) {
       return true;
     }
   }
@@ -274,6 +276,31 @@ void applyUnprojectedFieldFilters(
       childSpec->applyFilter(*child, loaded->size(), passed);
     }
   }
+}
+
+// Returns a bit for each row of 'input', set if 'mutation' deletes the row or
+// if the row fails a filter in 'spec' that RowReader::projectColumns does not
+// apply. Returns an empty vector if no such filter can drop rows, so that
+// 'mutation' applies as it is.
+std::vector<uint64_t> findDeletedRows(
+    const VectorPtr& input,
+    const common::ScanSpec& spec,
+    const dwio::common::Mutation* mutation) {
+  const bool nullColumnsPass = testNullColumns(spec);
+  if (nullColumnsPass && !hasUnprojectedFieldFilter(spec, /*isRoot=*/true)) {
+    return {};
+  }
+  const auto numRows = input->size();
+  std::vector<uint64_t> passed(
+      bits::nwords(numRows), nullColumnsPass ? ~0ULL : 0);
+  applyUnprojectedFieldFilters(input, spec, /*isRoot=*/true, passed.data());
+
+  auto deletedRows = std::move(passed);
+  bits::negate(deletedRows.data(), numRows);
+  if (mutation != nullptr && mutation->deletedRows != nullptr) {
+    bits::orBits(deletedRows.data(), mutation->deletedRows, 0, numRows);
+  }
+  return deletedRows;
 }
 
 class NimbleRowReader : public dwio::common::RowReader {
@@ -349,21 +376,13 @@ class NimbleRowReader : public dwio::common::RowReader {
     rawResultType_ = rawResult->type();
     auto scanned = rawResult->size();
     if (projectNestedStructs_) {
+      // Tests the filters on struct fields before the reshape, which drops the
+      // fields that are not projected.
+      const auto deletedRows = findDeletedRows(rawResult, *scanSpec_, mutation);
       dwio::common::Mutation filteredMutation;
-      std::vector<uint64_t> deletedRows;
-      const bool nullColumnsPass = testNullColumns(*scanSpec_);
-      if (!nullColumnsPass ||
-          hasUnprojectedFieldFilter(*scanSpec_, /*isRoot=*/true)) {
-        // projectColumns() filters after the reshape, which drops these fields.
-        deletedRows.resize(bits::nwords(scanned), nullColumnsPass ? ~0ULL : 0);
-        applyUnprojectedFieldFilters(
-            rawResult, *scanSpec_, /*isRoot=*/true, deletedRows.data());
-        bits::negate(deletedRows.data(), scanned);
+      if (!deletedRows.empty()) {
         if (mutation != nullptr) {
           filteredMutation = *mutation;
-          if (mutation->deletedRows != nullptr) {
-            bits::orBits(deletedRows.data(), mutation->deletedRows, 0, scanned);
-          }
         }
         filteredMutation.deletedRows = deletedRows.data();
         mutation = &filteredMutation;
@@ -627,15 +646,9 @@ class NimbleReader : public dwio::common::Reader {
         options_.columnMappingMode() ==
             dwio::common::ColumnMappingMode::kName &&
         options_.fileSchema()) {
-      const auto fileType = readFileType(tabletReader_, options);
       requestedSchema_ = options_.fileSchema();
-      tableNamedSchema_ = resolveRowByName(
-          *requestedSchema_,
-          *fileType,
-          options_.scanSpec().get(),
-          /*isRoot=*/true,
-          readFile_->getName());
-      options_.setFileSchema(fileType);
+      options_.setFileSchema(readFileType(tabletReader_, options));
+      tableNamedSchema_ = resolveByName(*requestedSchema_);
     } else if (!options_.fileSchema()) {
       options_.setFileSchema(readFileType(tabletReader_, options));
     }
@@ -703,18 +716,17 @@ class NimbleReader : public dwio::common::Reader {
     const bool isNameMapping =
         options_.columnMappingMode() == dwio::common::ColumnMappingMode::kName;
     auto requestedType = requestedSchema_;
-    if (isNameMapping && options.requestedType() != nullptr &&
-        (options.selector() != nullptr || requestedSchema_ == nullptr)) {
-      // rowType() does not reflect this type, which is the schema of the
-      // caller's selector if there is one. Resolving it changes the node IDs,
-      // so the feature selection above uses the schema the caller knows.
+    // The requested type in 'options' is the schema of the caller's selector if
+    // there is one. Without a selector, the file schema that the caller set in
+    // the reader options takes precedence.
+    const bool useRowReaderType = isNameMapping &&
+        options.requestedType() != nullptr &&
+        (options.selector() != nullptr || requestedSchema_ == nullptr);
+    if (useRowReaderType) {
+      // rowType() does not reflect this type. Resolving it changes the node
+      // IDs, so the feature selection above uses the schema the caller knows.
       requestedType = options.requestedType();
-      const auto resolvedType = resolveRowByName(
-          *requestedType,
-          *options_.fileSchema(),
-          scanSpec.get(),
-          /*isRoot=*/true,
-          readFile_->getName());
+      const auto resolvedType = resolveByName(*requestedType);
       selector = options.selector() != nullptr
           ? rebindSelector(*selector, resolvedType)
           : dwio::common::ColumnSelector::fromScanSpec(*scanSpec, resolvedType);
@@ -732,6 +744,18 @@ class NimbleReader : public dwio::common::Reader {
   }
 
  private:
+  // Returns the columns of the file in file order, with the types that
+  // 'requestedType' has for the columns of the same names. Requires
+  // options_.fileSchema() to be the schema of the file.
+  RowTypePtr resolveByName(const RowType& requestedType) const {
+    return resolveRowByName(
+        requestedType,
+        *options_.fileSchema(),
+        options_.scanSpec().get(),
+        /*isRoot=*/true,
+        readFile_->getName());
+  }
+
   dwio::common::ReaderOptions options_;
   std::shared_ptr<ReadFile> readFile_;
   std::shared_ptr<facebook::nimble::TabletReader> tabletReader_;

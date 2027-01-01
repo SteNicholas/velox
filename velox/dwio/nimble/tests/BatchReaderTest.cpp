@@ -9745,21 +9745,34 @@ TEST_P(BatchReaderTest, nameMapping) {
       "Struct field must be in the file or constant: z");
 }
 
-// A scan passes one result vector to the readers of all its files. The columns
-// of a file bind by name even if the previous file had them in another order or
-// had fewer of them.
+// A scan passes one result vector to the readers of all its files. A reader
+// reuses the vectors of the previous file if both files have the same columns.
+// The columns of a file bind by name even if the previous file had them in
+// another order or had fewer of them.
 TEST_P(BatchReaderTest, nameMappingResultReuse) {
   facebook::velox::test::VectorMaker vectorMaker(leafPool_.get());
   const auto ids = vectorMaker.flatVector<int64_t>({1, 2});
   const auto values = vectorMaker.flatVector<int64_t>({10, 20});
   const auto expected = vectorMaker.rowVector({"id", "value"}, {ids, values});
   const auto requestedType = velox::asRowType(expected->type());
+  // Each file, with whether its reader reuses the vectors of the previous file.
+  const std::vector<std::pair<velox::RowVectorPtr, bool>> inputs{
+      {expected, false},
+      {expected, true},
+      {vectorMaker.rowVector({"value", "id"}, {values, ids}), false},
+      {vectorMaker.rowVector({"extra", "id", "value"}, {ids, ids, values}),
+       false},
+  };
   velox::VectorPtr result;
-  for (const auto& input :
-       {expected,
-        vectorMaker.rowVector({"value", "id"}, {values, ids}),
-        vectorMaker.rowVector({"extra", "id", "value"}, {ids, ids, values})}) {
-    SCOPED_TRACE(input->type()->toString());
+  // Observes the vector that the batch reader filled without owning it, since
+  // a reader reuses only vectors that nothing else references.
+  std::weak_ptr<velox::BaseVector> rawVector;
+  for (const auto& [input, reusesPreviousFile] : inputs) {
+    SCOPED_TRACE(
+        fmt::format(
+            "{}, reusesPreviousFile {}",
+            input->type()->toString(),
+            reusesPreviousFile));
     auto reader = createNameMappingReader(
         std::make_shared<velox::InMemoryReadFile>(
             nimble::test::createNimbleFile(*rootPool_, input)),
@@ -9767,11 +9780,15 @@ TEST_P(BatchReaderTest, nameMappingResultReuse) {
         velox::common::ScanSpec::allFieldsRoot(*requestedType),
         *leafPool_);
     auto rowReader = reader->createRowReader();
-    // The second batch reuses the vectors of the first one.
     for (velox::vector_size_t row = 0; row < 2; ++row) {
       ASSERT_EQ(rowReader->next(1, result), 1);
       velox::test::assertEqualVectors(expected->slice(row, 1), result);
+      // The second batch always reuses the vectors of the first one.
+      EXPECT_EQ(!rawVector.expired(), row > 0 || reusesPreviousFile);
+      rawVector = result->as<velox::RowVector>()->rawVectorForBatchReader();
     }
+    // The end of the file leaves the vectors to the reader of the next file.
+    ASSERT_EQ(rowReader->next(1, result), 0);
   }
 }
 

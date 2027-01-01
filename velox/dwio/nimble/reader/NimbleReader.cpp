@@ -329,10 +329,12 @@ class NimbleRowReader : public dwio::common::RowReader {
     if (result) {
       resultType = result->type();
       // The reader of another file may have left a vector with other columns,
-      // whose type the batch reader would keep.
+      // whose type the batch reader would keep. Reuse that vector only if its
+      // type is equal.
       auto& previousRawResult = rawVectorForBatchReader(*result);
       if (previousRawResult != nullptr &&
-          previousRawResult->type() == rawResultType_) {
+          (previousRawResult->type() == rawResultType_ ||
+           *previousRawResult->type() == *reader_->type())) {
         rawResult = std::move(previousRawResult);
       }
       result.reset();
@@ -406,8 +408,9 @@ class NimbleRowReader : public dwio::common::RowReader {
   // there is none. Orders the fields of structs that 'scanSpec_' selects as a
   // whole.
   RowTypePtr requestedType_;
-  // The type instance of the last vector that 'reader_' returned. Tells its
-  // vectors from those of other readers.
+  // The type instance of the last vector that 'reader_' returned. Identifies
+  // the vectors of 'reader_' even if their type is not equal to
+  // reader_->type(), as for a flat map read as a struct.
   TypePtr rawResultType_;
 
   static VectorPtr& rawVectorForBatchReader(BaseVector& vector) {

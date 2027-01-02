@@ -1,0 +1,130 @@
+velox/dwio/nimble/common/SchemaUtils.cpp
+  s_834a2ee9b2ed75::t_7d946f43cf7099 29,516-540
+  s_834a2ee9b2ed75::t_e22f10093f6a09 541-542
+velox/dwio/nimble/reader/NimbleReader.cpp
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 523-524,535,647
+  s_7b7ea9b06ae2fe::t_1e896b4681bbd8 261
+  s_834a2ee9b2ed75::t_7d946f43cf7099 349-355,365,426-428,564-575,644,648,652,654
+  s_db5b6e685fee03::t_900342b53e6ea2 641-643,645
+  s_db5b6e685fee03::t_4d57fc3dbed991 21,23,88-89,162,421
+  s_db5b6e685fee03::t_827089596a586d 757
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 18,134,262,268-269,271-282,284-286,290,293-296,369,376,379-387,438-440,442-462,464-466,475-478,481-508,511,514,516,528,550,649-651,715,724-727,737
+  s_61a26e6065f136::t_9ed96f39b03cdc 246-247,468-472
+  s_61a26e6065f136::t_9ea73590e0a74b 263,266,283,287-289
+  s_61a26e6065f136::t_0fe73145af5b39 716-718
+  s_7b7ea9b06ae2fe::t_f1c9a216001f3c 19-20,36-83,90-91,95,97-101,129,137-142,144-145,167,179,190-194,248-254,256-259,267,291,303,306-307,374,377,390-393,424-425,441,463,510,525-527,529-534,536-549,551-563,576,646,722-723,728-736,738,747-748,760
+  s_834a2ee9b2ed75::t_e1d844e11a85ab 26
+  s_7b7ea9b06ae2fe::t_41ef652888776b 255
+  s_7b7ea9b06ae2fe::t_62d8acecbf08dc 270,292,378
+  s_6a9c8fa17af38f::t_714ed426b7bb0e 214-245,264-265,370-373,375
+  s_db5b6e685fee03::t_ee029d243f9048 260,467,473-474,479-480,509,512-513,515,517-522,577,640
+  s_61a26e6065f136::t_5dabddd5f6dd3c 302,368,389,420,423,437,670,721,756,759
+  s_db5b6e685fee03::t_3b1eb1979770a9 671-673
+velox/dwio/nimble/reader/NimbleReaderFactory.h
+  s_834a2ee9b2ed75::t_c0bbeed26db490 27-32
+velox/connectors/paimon/tests/CMakeLists.txt
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 267
+velox/dwio/common/ScanSpec.h
+  s_7b7ea9b06ae2fe::t_41ef652888776b 407-408
+velox/dwio/common/ScanSpec.cpp
+  s_7b7ea9b06ae2fe::t_41ef652888776b 669-671,681-683
+velox/connectors/paimon/tests/PaimonGoldenTableTest.cpp
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 32,43,459,471,522-526,706
+  s_6a9c8fa17af38f::t_28dbb930beb873 478-480,527-528,539-540,545-547,702-704,707-722,724-734,767-771
+  s_834a2ee9b2ed75::t_c4480a337e4cbf 485-486,723
+velox/dwio/nimble/tests/BatchReaderTest.cpp
+  s_61a26e6065f136::t_9ed96f39b03cdc 9574-9582,9592-9593,9599-9604,9606,9609,9611-9616,9620,9627,9644,9778-9782,9784,9848-9849,9851,9857-9860,9862,9866-9880,9993-9994
+  s_6a9c8fa17af38f::t_714ed426b7bb0e 9749,9886-9887,9941,9948,9966
+  s_834a2ee9b2ed75::t_7d946f43cf7099 9569-9571,9653-9722,9789-9791
+  s_db5b6e685fee03::t_f5d264f62071a0 80
+  s_6a9c8fa17af38f::t_e4960dda44340a 23,9605,9610,9617-9619,9645,9723-9724,9747,9750-9752,9756-9757,9760-9761,9777,9881-9885,9888-9940,9942-9947,9949-9965,9967-9992
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 72,9556-9568,9583-9591,9594-9598,9607-9608,9621-9626,9628,9787-9788,9792-9847,9850,9855-9856,9861,9863-9865
+  s_7b7ea9b06ae2fe::t_2741a94f9a5502 9554-9555
+  s_7b7ea9b06ae2fe::t_f1c9a216001f3c 9629-9643,9646-9650,9734,9736-9737,9745,9758-9759,9762-9776
+  s_61a26e6065f136::t_0fe73145af5b39 9783,9785
+  s_db5b6e685fee03::t_b7d181dd877b74 9572-9573
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 9852-9854
+  s_7b7ea9b06ae2fe::t_62d8acecbf08dc 9651-9652,9725-9733,9735,9738-9744,9746,9748,9753-9755,9786
+velox/connectors/paimon/tests/PaimonConnectorTest.cpp
+  s_6a9c8fa17af38f::t_e4960dda44340a 1533,1795-1816
+velox/dwio/nimble/common/SchemaUtils.h
+  s_834a2ee9b2ed75::t_7d946f43cf7099 41-45
+velox/dwio/nimble/common/CMakeLists.txt
+  s_834a2ee9b2ed75::t_7d946f43cf7099 66-73
+velox/dwio/common/tests/ScanSpecTest.cpp
+  s_7b7ea9b06ae2fe::t_41ef652888776b 56-63
+  s_834a2ee9b2ed75::t_7d946f43cf7099 55
+velox/docs/configs.rst
+  s_834a2ee9b2ed75::t_fdcba7f2687569 936-937
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "812b904d87396724e129353cbbdc17dd48e75ca2",
+  "prompts": {},
+  "sessions": {
+    "s_61a26e6065f136": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e6983cf-d2e2-45e3-903e-0ed0ce09ed7e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_6a9c8fa17af38f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c02e0e9c-b968-4502-a949-d2f5f78c20b9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_7b7ea9b06ae2fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f869476f-4600-4bf5-aa53-7031ea38df59",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_834a2ee9b2ed75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5a490f72-2d53-45d2-965a-ae2560e0d709",
+        "model": "unknown"
+      },
+      "human_author": null
+    },
+    "s_db5b6e685fee03": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3082eaba-3c41-48fa-8639-3898fc6f8999",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  },
+  "trace_turns": {
+    "t_0d69b5c5f2eb7a": 6,
+    "t_0fe73145af5b39": 2,
+    "t_28dbb930beb873": 1,
+    "t_3b1eb1979770a9": 1,
+    "t_41ef652888776b": 12,
+    "t_4d57fc3dbed991": 1,
+    "t_62d8acecbf08dc": 9,
+    "t_714ed426b7bb0e": 2,
+    "t_7d946f43cf7099": 7,
+    "t_827089596a586d": 1,
+    "t_900342b53e6ea2": 1,
+    "t_9ea73590e0a74b": 3,
+    "t_9ed96f39b03cdc": 2,
+    "t_b7d181dd877b74": 1,
+    "t_c4480a337e4cbf": 1,
+    "t_e1d844e11a85ab": 7,
+    "t_e4960dda44340a": 2,
+    "t_ee029d243f9048": 1,
+    "t_f1c9a216001f3c": 11,
+    "t_f5d264f62071a0": 1,
+    "t_f7b95606f7258c": 1
+  }
+}

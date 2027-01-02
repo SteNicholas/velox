@@ -1,0 +1,39 @@
+velox/connectors/paimon/PaimonFieldMergeSplitReader.cpp
+  s_9b088116034151::t_4df191c9979cf1 178,187,201-202,204-206,208,215,229,232
+velox/connectors/paimon/PaimonFieldMergeSplitReader.h
+  s_9b088116034151::t_c3eff8db885e63 62-66,137
+velox/connectors/paimon/PaimonMergeSplitReader.cpp
+  s_9b088116034151::t_2617d1015b3e84 33,35-40,208-209,212-220,233,235,237-243,245,247-258,260,262-263,265,267-299,301
+velox/connectors/paimon/PaimonMergeSplitReader.h
+  s_9b088116034151::t_cc852b448a327d 25-26,62-69,81-95,101-102,104-112
+velox/connectors/paimon/PaimonMergeStream.cpp
+  s_9b088116034151::t_891f24d76994b1 361-366,368,370-381,394-396,454,470-479
+velox/connectors/paimon/PaimonMergeStream.h
+  s_9b088116034151::t_cccaff6e395ea1 98-117,119,132-133,215-216,219-220,276-278,293-294
+velox/connectors/paimon/PaimonSplitReader.cpp
+  s_9b088116034151::t_8c37a185403a4b 755-762,920,927,1042-1075
+velox/connectors/paimon/PaimonSplitReader.h
+  s_9b088116034151::t_47c1f8b40ca203 20,195-198,230-239,245-266,320-325
+velox/connectors/paimon/tests/PaimonConnectorTest.cpp
+  s_9b088116034151::t_18d058b95447b4 1159-1161,1176-1204,4340-4346,4415,4418-4420,4429-4430,4434,4437,4444-4454
+velox/connectors/paimon/tests/PaimonMergeStreamTest.cpp
+  s_9b088116034151::t_543f7e7a221c36 309-321,431,470,477,494-551,579,582,641,644
+velox/docs/monitoring/stats.rst
+  s_9b088116034151::t_08d9006a1975de 597-598
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "0a688590726b512950ae5269c6742ea3188e329b",
+  "prompts": {},
+  "sessions": {
+    "s_9b088116034151": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "92f0fe6e-d8da-4eab-8223-9b55aae89e85",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  }
+}

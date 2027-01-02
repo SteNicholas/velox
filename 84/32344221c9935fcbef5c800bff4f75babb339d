@@ -1,0 +1,24 @@
+velox/dwio/nimble/tests/BatchReaderTest.cpp
+  s_87ce711fac0e7d::t_3d5b5ef40e7514 9748-9751,9758-9765,9767-9775,9786-9788,9790-9791
+velox/dwio/nimble/reader/NimbleReader.cpp
+  s_87ce711fac0e7d::t_3d5b5ef40e7514 332-333,336-337,411-413
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "8432344221c9935fcbef5c800bff4f75babb339d",
+  "prompts": {},
+  "sessions": {
+    "s_87ce711fac0e7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "783a2209-cb47-48ee-9c2f-2b7b3741246b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  },
+  "trace_turns": {
+    "t_3d5b5ef40e7514": 1
+  }
+}

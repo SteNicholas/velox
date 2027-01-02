@@ -1,0 +1,21 @@
+velox/connectors/paimon/PaimonMergeSplitReader.h
+  s_75d820c4e4c095::t_19b91bd2463548 68-70
+velox/connectors/paimon/PaimonSplitReader.h
+  s_75d820c4e4c095::t_3d3af59b3195ef 221-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1f7fb25ce10d4f7da5fd607764c9ac8db8f952fb",
+  "prompts": {},
+  "sessions": {
+    "s_75d820c4e4c095": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70959a1d-19c0-4d06-b6e3-e6b8fcfb68ac",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  }
+}

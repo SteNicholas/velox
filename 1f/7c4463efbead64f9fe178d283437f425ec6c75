@@ -1,0 +1,139 @@
+velox/dwio/nimble/tests/BatchReaderTest.cpp
+  s_6a9c8fa17af38f::t_e4960dda44340a 23,9605,9610,9617-9619,9645,9723-9724,9747,9750-9752,9756-9757,9760-9761,9777,9881-9882,9887-9895,9897-9929,9931,9935-9938,9961-9963
+  s_db5b6e685fee03::t_f5d264f62071a0 80
+  s_db5b6e685fee03::t_b7d181dd877b74 9572-9573
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 72,9556-9568,9583-9591,9594-9598,9607-9608,9621-9626,9628,9787-9788,9792-9847,9850,9855-9856,9861,9863-9865
+  s_7b7ea9b06ae2fe::t_2741a94f9a5502 9554-9555
+  s_61a26e6065f136::t_9ed96f39b03cdc 9574-9582,9592-9593,9599-9604,9606,9609,9611-9616,9620,9627,9644,9778-9782,9784,9848-9849,9851,9857-9860,9862,9866-9880,9964-9965
+  s_7b7ea9b06ae2fe::t_f1c9a216001f3c 9629-9643,9646-9650,9734,9736-9737,9745,9758-9759,9762-9776
+  s_7b7ea9b06ae2fe::t_62d8acecbf08dc 9651-9652,9725-9733,9735,9738-9744,9746,9748,9753-9755,9786
+  s_834a2ee9b2ed75::t_7d946f43cf7099 9569-9571,9653-9722,9789-9791
+  s_61a26e6065f136::t_0fe73145af5b39 9783,9785
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 9852-9854
+  s_c781cc3d553ff2::t_a74a55538863d6 9883-9886,9896,9932-9934,9939-9960
+  s_6a9c8fa17af38f::t_714ed426b7bb0e 9749,9930
+velox/dwio/common/ScanSpec.h
+  s_7b7ea9b06ae2fe::t_41ef652888776b 407-408
+velox/dwio/common/tests/ScanSpecTest.cpp
+  s_834a2ee9b2ed75::t_7d946f43cf7099 55
+  s_7b7ea9b06ae2fe::t_41ef652888776b 56-63
+velox/dwio/nimble/common/CMakeLists.txt
+  s_834a2ee9b2ed75::t_7d946f43cf7099 66-73
+velox/dwio/nimble/common/SchemaUtils.h
+  s_834a2ee9b2ed75::t_7d946f43cf7099 41-45
+velox/docs/configs.rst
+  s_834a2ee9b2ed75::t_fdcba7f2687569 936-937
+velox/dwio/nimble/common/SchemaUtils.cpp
+  s_834a2ee9b2ed75::t_e22f10093f6a09 541-542
+  s_834a2ee9b2ed75::t_7d946f43cf7099 29,516-540
+velox/dwio/common/ScanSpec.cpp
+  s_7b7ea9b06ae2fe::t_41ef652888776b 669-671,681-683
+velox/dwio/nimble/tests/NameMappingQueryTest.cpp
+  s_6a9c8fa17af38f::t_1feb6b827992eb 1-150,156-158,165,173-177
+  s_c781cc3d553ff2::t_0fe0100503b6de 151-155,159-164,166-172
+velox/dwio/nimble/reader/NimbleReader.cpp
+  s_834a2ee9b2ed75::t_7d946f43cf7099 329-335,345,405-407,543-554,623,627,631,633
+  s_db5b6e685fee03::t_3b1eb1979770a9 650-652
+  s_db5b6e685fee03::t_900342b53e6ea2 620-622,624
+  s_61a26e6065f136::t_0fe73145af5b39 695-697
+  s_7b7ea9b06ae2fe::t_41ef652888776b 236
+  s_c781cc3d553ff2::t_a74a55538863d6 214-217,219-220,245,350-351,354,356,368-372
+  s_61a26e6065f136::t_9ed96f39b03cdc 227-228,447-451
+  s_834a2ee9b2ed75::t_e1d844e11a85ab 26
+  s_61a26e6065f136::t_5dabddd5f6dd3c 282,348,399,402,416,649,700,735,738
+  s_7b7ea9b06ae2fe::t_1e896b4681bbd8 242
+  s_6a9c8fa17af38f::t_714ed426b7bb0e 218,221-226,352
+  s_61a26e6065f136::t_9ea73590e0a74b 244,246,263,267-269
+  s_7b7ea9b06ae2fe::t_0d69b5c5f2eb7a 18,134,243,248-249,251-262,264-266,270,273-276,349,355,358-366,417-419,421-441,443-445,454-457,460-487,490,493,495,507,529,628-630,694,703-706,716
+  s_db5b6e685fee03::t_827089596a586d 736
+  s_7b7ea9b06ae2fe::t_62d8acecbf08dc 250,272,357
+  s_db5b6e685fee03::t_4d57fc3dbed991 21,23,88-89,162,400
+  s_db5b6e685fee03::t_ee029d243f9048 241,446,452-453,458-459,488,491-492,494,496-501,556,619
+  s_7b7ea9b06ae2fe::t_f1c9a216001f3c 19-20,36-83,90-91,95,97-101,129,137-142,144-145,167,179,190-194,229-235,237-240,247,271,283,286-287,353,403-404,420,442,489,504-506,508-513,515-528,530-542,555,625,701-702,707-715,717,726-727,739
+  s_7b7ea9b06ae2fe::t_f7b95606f7258c 502-503,514,626
+velox/dwio/nimble/tests/CMakeLists.txt
+  s_6a9c8fa17af38f::t_feafccc3fe45c9 254-257
+  s_6a9c8fa17af38f::t_1feb6b827992eb 239-253
+velox/dwio/nimble/reader/NimbleReaderFactory.h
+  s_834a2ee9b2ed75::t_c0bbeed26db490 27-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1f7c4463efbead64f9fe178d283437f425ec6c75",
+  "prompts": {},
+  "sessions": {
+    "s_61a26e6065f136": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e6983cf-d2e2-45e3-903e-0ed0ce09ed7e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_6a9c8fa17af38f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c02e0e9c-b968-4502-a949-d2f5f78c20b9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_7b7ea9b06ae2fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f869476f-4600-4bf5-aa53-7031ea38df59",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_834a2ee9b2ed75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5a490f72-2d53-45d2-965a-ae2560e0d709",
+        "model": "unknown"
+      },
+      "human_author": null
+    },
+    "s_c781cc3d553ff2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58c6246a-c86e-44aa-8d59-9a16f2da476b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_db5b6e685fee03": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3082eaba-3c41-48fa-8639-3898fc6f8999",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  },
+  "trace_turns": {
+    "t_0d69b5c5f2eb7a": 6,
+    "t_0fe0100503b6de": 4,
+    "t_0fe73145af5b39": 2,
+    "t_1feb6b827992eb": 4,
+    "t_3b1eb1979770a9": 1,
+    "t_41ef652888776b": 12,
+    "t_4d57fc3dbed991": 1,
+    "t_62d8acecbf08dc": 9,
+    "t_714ed426b7bb0e": 2,
+    "t_7d946f43cf7099": 7,
+    "t_827089596a586d": 1,
+    "t_900342b53e6ea2": 1,
+    "t_9ea73590e0a74b": 3,
+    "t_9ed96f39b03cdc": 2,
+    "t_a74a55538863d6": 3,
+    "t_b7d181dd877b74": 1,
+    "t_e1d844e11a85ab": 7,
+    "t_e4960dda44340a": 2,
+    "t_ee029d243f9048": 1,
+    "t_f1c9a216001f3c": 11,
+    "t_f5d264f62071a0": 1,
+    "t_f7b95606f7258c": 1
+  }
+}

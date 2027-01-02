@@ -1,0 +1,43 @@
+velox/connectors/paimon/PaimonMergeTreeWriter.cpp
+  s_24690de4380c10::t_1dd34305280462 279-280,283,287,289-290,292,294
+  s_24690de4380c10::t_31992a9e116a1b 286
+velox/connectors/paimon/tests/PaimonDataSinkTest.cpp
+  s_24690de4380c10::t_8d2807b85a7053 2519,2528-2530,2546,2549,2554,2570
+  s_24690de4380c10::t_31992a9e116a1b 2500-2502,2703-2704,2710-2713,3995
+  s_24690de4380c10::t_cc87d16bb5a5f6 906-907,910,921,2499,2635,2662-2665,2667,2691,2697,2714-2794,3467-3469,3486-3488,3513,3523,3532,3534,3536-3537,3539,3561-3563,3628-3629,3680,3756,3783,3800,3811,3813,3822,3824,3826,3829-3832,3862,3882,3884,3926-3928,3976,3980,3986,3990,3993-3994,3996-4006,4018-4067,4069-4081,4083
+velox/connectors/paimon/PaimonMergeTreeWriter.h
+  s_24690de4380c10::t_31992a9e116a1b 57
+  s_24690de4380c10::t_1dd34305280462 81-83,90,153,315
+velox/connectors/paimon/PaimonTableOptions.h
+  s_24690de4380c10::t_31992a9e116a1b 107
+velox/connectors/paimon/tests/PaimonInsertTableHandleTest.cpp
+  s_24690de4380c10::t_cc87d16bb5a5f6 1153-1154,1221
+velox/connectors/paimon/PaimonInsertTableHandle.h
+  s_24690de4380c10::t_31992a9e116a1b 87-89
+  s_24690de4380c10::t_cc87d16bb5a5f6 245-246
+velox/connectors/paimon/PaimonInsertTableHandle.cpp
+  s_24690de4380c10::t_31992a9e116a1b 888-889
+  s_24690de4380c10::t_1dd34305280462 890-893
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "05611d12c3dc21b5314df55a329caddf08fe6d7e",
+  "prompts": {},
+  "sessions": {
+    "s_24690de4380c10": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1240d8ac-07a4-49cc-b3a0-caf8f85712bb",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_1dd34305280462": 2,
+    "t_31992a9e116a1b": 4,
+    "t_8d2807b85a7053": 3,
+    "t_cc87d16bb5a5f6": 3
+  }
+}

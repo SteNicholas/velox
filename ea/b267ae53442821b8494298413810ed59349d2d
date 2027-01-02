@@ -1,0 +1,28 @@
+velox/dwio/nimble/reader/NimbleReader.cpp
+  s_289e16a58dfa7d::t_8b0e1bc48c4778 18-21,23,26,36-83,88-91,95,97-101,133,136-141,160-163,166,168,180,184-185,189-193,213-278,284-285,288-289,331-337,347,350-368,370-375,402-403,405-411,420-556,558-560,623-635,637,653-656,700-718,727-728,736-738,740-741
+velox/dwio/nimble/common/SchemaUtils.h
+  s_289e16a58dfa7d::t_cf1b35ae4e1a82 41-43,45
+velox/dwio/nimble/common/SchemaUtils.cpp
+  s_289e16a58dfa7d::t_e7373a8026c791 517-527,529-532,534-535
+  s_289e16a58dfa7d::t_8abc4cd3c54ecf 29,538-542
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "eab267ae53442821b8494298413810ed59349d2d",
+  "prompts": {},
+  "sessions": {
+    "s_289e16a58dfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb849619-c996-4df2-aa9e-20d39ce21a77",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  },
+  "trace_turns": {
+    "t_b15ef76df0cfc3": 1,
+    "t_e7373a8026c791": 1
+  }
+}

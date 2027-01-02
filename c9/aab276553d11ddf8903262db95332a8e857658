@@ -1,0 +1,22 @@
+velox/dwio/nimble/reader/NimbleReader.cpp
+  s_87ce711fac0e7d::t_6b9153f5cabf3a 234-238,281-305,379-381,383,650-651,719-727,729,747-758
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "c9aab276553d11ddf8903262db95332a8e857658",
+  "prompts": {},
+  "sessions": {
+    "s_87ce711fac0e7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "783a2209-cb47-48ee-9c2f-2b7b3741246b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Nicholas Jiang <nicholasjiang@apache.org>"
+    }
+  },
+  "trace_turns": {
+    "t_6b9153f5cabf3a": 3
+  }
+}

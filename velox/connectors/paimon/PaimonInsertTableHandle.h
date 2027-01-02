@@ -84,6 +84,9 @@ class PaimonWriteRestore : public ISerializable {
 /// and primary-key tables with fixed buckets or the postpone bucket, in
 /// Parquet and Nimble files.
 ///
+/// Writes take every row as an INSERT, and fail for the 'rowkind.field' table
+/// option, which names a column with the row kinds of the rows.
+///
 /// The engine checks NOT NULL columns, which core::InsertTableHandle takes, and
 /// replaces nulls with the default values of columns, as Paimon Java's
 /// TableWriteImpl does.
@@ -213,17 +216,6 @@ class PaimonInsertTableHandle final : public ConnectorInsertTableHandle {
 
       /// How the rows of a key merge, as merge-on-read merges them.
       PaimonTableHandle::MergeOptions mergeOptions;
-
-      /// The 'rowkind.field' option: the VARCHAR column whose values, '+I',
-      /// '-U', '+U' or '-D' in any capitalization, are the row kinds of the
-      /// rows. A table needs it to take a changelog that tells the change of
-      /// each row in a column, such as the rows of a CDC source, whose
-      /// UPDATE_BEFORE and DELETE rows retract the rows of their keys.
-      /// Without it, Paimon Java takes the row kind that each row of the
-      /// engine carries, as a Flink row does. Velox rows carry none, so every
-      /// row is an INSERT, which merges with the other rows of its key by
-      /// 'mergeOptions', e.g. replaces them in a deduplicate table.
-      std::optional<std::string> rowKindField;
 
       /// The 'ignore-update-before' option: whether writes drop UPDATE_BEFORE
       /// rows. MergeOptions::ignoreDelete drops DELETE rows too. A changelog

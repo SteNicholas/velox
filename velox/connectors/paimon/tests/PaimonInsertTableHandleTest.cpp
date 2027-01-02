@@ -787,7 +787,6 @@ TEST_F(PaimonInsertTableHandleTest, primaryKey) {
     EXPECT_EQ(
         primaryKeyOptions.mergeOptions.mergeEngine,
         PaimonMergeEngine::kDeduplicate);
-    EXPECT_EQ(primaryKeyOptions.rowKindField, std::nullopt);
     EXPECT_FALSE(primaryKeyOptions.ignoreUpdateBefore);
     EXPECT_EQ(
         primaryKeyOptions.changelogProducer, PaimonChangelogProducer::kNone);
@@ -807,7 +806,6 @@ TEST_F(PaimonInsertTableHandleTest, primaryKey) {
     // whatever 'write-only' says.
     const auto handle = makeHandle(primaryKeyTableArgs({
         {"merge-engine", "First-Row"},
-        {"rowkind.field", "kind"},
         {"ignore-update-before", "true"},
         {"data-file.thin-mode", "true"},
         {"write-buffer-size", "64 mb"},
@@ -821,7 +819,6 @@ TEST_F(PaimonInsertTableHandleTest, primaryKey) {
     EXPECT_EQ(
         primaryKeyOptions.mergeOptions.mergeEngine,
         PaimonMergeEngine::kFirstRow);
-    EXPECT_EQ(primaryKeyOptions.rowKindField, "kind");
     EXPECT_TRUE(primaryKeyOptions.ignoreUpdateBefore);
     EXPECT_TRUE(primaryKeyOptions.thinMode);
     EXPECT_EQ(primaryKeyOptions.writeBufferSize, 64 << 20);
@@ -1156,10 +1153,8 @@ TEST_F(PaimonInsertTableHandleTest, invalidPrimaryKeys) {
             {"changelog-file.stats-mode", "full"}}),
        "(full vs. truncate(16)) Paimon writes do not support a "
        "'changelog-file.stats-mode' other than 'metadata.stats-mode' yet"},
-      {primaryKeyTableArgs({{"rowkind.field", "x"}}),
-       "Paimon table option 'rowkind.field' must name a column: x"},
-      {primaryKeyTableArgs({{"rowkind.field", "price"}}),
-       "Paimon table option 'rowkind.field' must name a VARCHAR column: price"},
+      {primaryKeyTableArgs({{"rowkind.field", "kind"}}),
+       "Paimon writes do not support the 'rowkind.field' table option yet"},
       {primaryKeyTableArgs({{"data-evolution.enabled", "true"}}),
        "Paimon table option 'data-evolution.enabled' must not be true for a "
        "primary-key table"},
@@ -1228,8 +1223,7 @@ TEST_F(PaimonInsertTableHandleTest, invalidOptions) {
        "Paimon table option must be a Parquet compression codec: "
        "parquet.compression"},
       {{{"rowkind.field", "kind"}},
-       "Paimon writes to append-only tables do not support the "
-       "'rowkind.field' table option yet"},
+       "Paimon writes do not support the 'rowkind.field' table option yet"},
       {{{"data-file.external-paths", "s3://bucket/path"},
         {"data-file.external-paths.strategy", "Round-Robin"}},
        "Paimon writes do not support external data file paths yet"},

@@ -78,10 +78,10 @@ namespace facebook::velox::connector::paimon {
 /// Paimon Java's MergeTreeWriter reports them: a removed file at the level the
 /// write found it, and an added file at its last level.
 ///
-/// The 'rowkind.field' table option names the column of the row kinds of the
-/// rows. Without the option, all rows are inserts. The 'ignore-delete' option
-/// drops DELETE and UPDATE_BEFORE rows, and 'ignore-update-before' drops
-/// UPDATE_BEFORE rows, which then take no sequence number.
+/// Writes do not support the 'rowkind.field' table option, which names the
+/// column of the row kinds of the rows, so all rows are inserts. The
+/// 'ignore-delete' option, which drops DELETE and UPDATE_BEFORE rows, and
+/// 'ignore-update-before', which drops UPDATE_BEFORE rows, then drop none.
 ///
 /// The writer of the postpone bucket writes the rows to data files as they
 /// come, without buffering, sorting or merging them, as Paimon Java's
@@ -154,8 +154,7 @@ class PaimonMergeTreeWriter : public PaimonRecordWriter {
   ~PaimonMergeTreeWriter() override;
 
   /// Buffers 'data', which has the columns of the table. Fails as Paimon Java
-  /// does for a null in a primary key column, and for a value of the
-  /// 'rowkind.field' column that is null or not a row kind.
+  /// does for a null in a primary key column.
   void write(const VectorPtr& data) override;
 
   /// Writes the buffered rows, including those spilled, to new data files, as
@@ -290,8 +289,6 @@ class PaimonMergeTreeWriter : public PaimonRecordWriter {
   const std::vector<column_index_t> primaryKeyChannels_;
   // Channels of 'primaryKeyOptions_.keys'.
   const std::vector<column_index_t> keyChannels_;
-  // Channel of the 'rowkind.field' column, if the table has the option.
-  const std::optional<column_index_t> rowKindChannel_;
   // Channels that the buffer sorts by: 'keyChannels_', the sequence fields
   // that are neither key nor partition columns, and _SEQUENCE_NUMBER.
   const std::vector<column_index_t> sortChannels_;

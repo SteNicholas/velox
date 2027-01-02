@@ -17,7 +17,6 @@
 
 #include <algorithm>
 #include <numeric>
-#include <string_view>
 
 #include <fmt/format.h>
 
@@ -206,11 +205,6 @@ PaimonMergeTreeWriter::PaimonMergeTreeWriter(
           columnChannels(*handle_->rowType(), handle_->primaryKeys())),
       keyChannels_(
           columnChannels(*handle_->rowType(), primaryKeyOptions_.keys)),
-      rowKindChannel_(
-          primaryKeyOptions_.rowKindField.has_value()
-              ? std::optional<column_index_t>(handle_->rowType()->getChildIdx(
-                    *primaryKeyOptions_.rowKindField))
-              : std::nullopt),
       sortChannels_(makeSortChannels(*handle_)),
       sortPool_(sortPool),
       pool_(pool),
@@ -295,23 +289,9 @@ void PaimonMergeTreeWriter::write(const VectorPtr& data) {
 
   auto kinds =
       BaseVector::create<FlatVector<int8_t>>(TINYINT(), numRows, pool_);
-  if (rowKindChannel_.has_value()) {
-    decoded_.decode(*input.childAt(*rowKindChannel_));
-    for (vector_size_t row = 0; row < numRows; ++row) {
-      VELOX_USER_CHECK(
-          !decoded_.isNullAt(row),
-          "Paimon row kind column must not be null: {}",
-          rowType.nameOf(*rowKindChannel_));
-      const auto value = decoded_.valueAt<StringView>(row);
-      kinds->set(
-          row,
-          static_cast<int8_t>(paimonRowKindFromShortString(
-              std::string_view(value.data(), value.size()))));
-    }
-  } else {
-    for (vector_size_t row = 0; row < numRows; ++row) {
-      kinds->set(row, static_cast<int8_t>(PaimonRowKind::kInsert));
-    }
+  // Velox rows carry no row kinds, so every row is an INSERT.
+  for (vector_size_t row = 0; row < numRows; ++row) {
+    kinds->set(row, static_cast<int8_t>(PaimonRowKind::kInsert));
   }
 
   // Paimon Java drops the rows that the table ignores before they take

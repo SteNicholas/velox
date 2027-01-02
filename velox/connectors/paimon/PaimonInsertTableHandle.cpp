@@ -472,19 +472,6 @@ PaimonInsertTableHandle::WriteOptions::PrimaryKeyOptions parsePrimaryKeyOptions(
       options,
       PaimonTableOptions::kChangelogFilePrefix,
       kDefaultChangelogFilePrefix);
-  if (const auto* fieldOpts =
-          findOption(options, PaimonTableOptions::kRowKindField)) {
-    VELOX_USER_CHECK(
-        rowType->containsChild(*fieldOpts),
-        "Paimon table option 'rowkind.field' must name a column: {}",
-        *fieldOpts);
-    VELOX_USER_CHECK_EQ(
-        rowType->findChild(*fieldOpts)->kind(),
-        TypeKind::VARCHAR,
-        "Paimon table option 'rowkind.field' must name a VARCHAR column: {}",
-        *fieldOpts);
-    primaryKeyOptions.rowKindField = *fieldOpts;
-  }
   primaryKeyOptions.ignoreUpdateBefore =
       booleanOption(options, PaimonTableOptions::kIgnoreUpdateBefore, false);
   primaryKeyOptions.thinMode =
@@ -900,16 +887,17 @@ PaimonInsertTableHandle::WriteOptions parseWriteOptions(
     const Options& options,
     bool overwrite) {
   checkPartitionKeys(*rowType, partitionKeys);
+  // Writes take every row as an INSERT. Ignoring the option would add the rows
+  // that its column marks as deleted to the table.
+  if (findOption(options, PaimonTableOptions::kRowKindField) != nullptr) {
+    VELOX_NYI(
+        "Paimon writes do not support the 'rowkind.field' table option yet");
+  }
   PaimonInsertTableHandle::WriteOptions writeOptions;
   const bool primaryKeyTable = !primaryKeys.empty();
   if (primaryKeyTable) {
     writeOptions.primaryKeyOptions =
         parsePrimaryKeyOptions(rowType, partitionKeys, primaryKeys, options);
-  } else if (
-      findOption(options, PaimonTableOptions::kRowKindField) != nullptr) {
-    VELOX_NYI(
-        "Paimon writes to append-only tables do not support the "
-        "'rowkind.field' table option yet");
   }
 
   if (const auto* bucket = findOption(options, PaimonTableOptions::kBucket)) {

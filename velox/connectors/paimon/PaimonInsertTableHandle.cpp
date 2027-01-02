@@ -33,9 +33,6 @@
 namespace facebook::velox::connector::paimon {
 namespace {
 
-// Names of the fields of the serialized form.
-constexpr const char* kRowKindColumnKey{"rowKindColumn"};
-
 using Options = std::unordered_map<std::string, std::string>;
 
 // Name of the Paimon types of the columns in the serialized form.
@@ -1117,7 +1114,6 @@ PaimonInsertTableHandle::PaimonInsertTableHandle(
     std::vector<std::string> primaryKeys,
     std::unordered_map<std::string, std::string> options,
     bool overwrite,
-    std::optional<std::string> rowKindColumn,
     std::shared_ptr<const PaimonWriteRestore> restore,
     std::unordered_map<int64_t, PaimonTableHandle::Schema> schemas)
     : tablePath_(std::move(tablePath)),
@@ -1129,7 +1125,6 @@ PaimonInsertTableHandle::PaimonInsertTableHandle(
       primaryKeys_(std::move(primaryKeys)),
       options_(std::move(options)),
       overwrite_(overwrite),
-      rowKindColumn_(std::move(rowKindColumn)),
       restore_(std::move(restore)),
       schemas_(std::move(schemas)),
       writeOptions_(parseWriteOptions(
@@ -1148,20 +1143,6 @@ PaimonInsertTableHandle::PaimonInsertTableHandle(
     addFieldIds(fieldId, ids);
   }
   PaimonTableHandle::Schema::check(schemas_, schemaId_, *rowType_, fieldIds_);
-  if (rowKindColumn_.has_value()) {
-    if (!writeOptions_.primaryKeyOptions.has_value()) {
-      VELOX_NYI(
-          "Paimon writes to append-only tables do not support a row kind "
-          "column yet");
-    }
-    VELOX_USER_CHECK(
-        !rowKindColumn_->empty(),
-        "Paimon row kind column name must not be empty");
-    VELOX_USER_CHECK(
-        !rowType_->containsChild(*rowKindColumn_),
-        "Paimon row kind column must not be a column of the table: {}",
-        *rowKindColumn_);
-  }
   if (writeOptions_.restoreBuckets) {
     VELOX_USER_CHECK_NOT_NULL(
         restore_,
@@ -1197,7 +1178,7 @@ std::string PaimonInsertTableHandle::toString() const {
   return fmt::format(
       "PaimonInsertTableHandle[tablePath {}, schemaId {}, rowType {}, "
       "partitionKeys [{}], fileFormat {}, numBuckets {}, overwrite {}, "
-      "rowKindColumn {}, restore {}]",
+      "restore {}]",
       tablePath_,
       schemaId_,
       rowType_->toString(),
@@ -1205,7 +1186,6 @@ std::string PaimonInsertTableHandle::toString() const {
       writeOptions_.fileFormat,
       writeOptions_.numBuckets,
       overwrite_,
-      rowKindColumn_.value_or("none"),
       restore_ == nullptr ? "none" : restore_->toString());
 }
 
@@ -1233,9 +1213,6 @@ folly::dynamic PaimonInsertTableHandle::serialize() const {
   }
   obj["options"] = std::move(options);
   obj["overwrite"] = overwrite_;
-  if (rowKindColumn_.has_value()) {
-    obj[kRowKindColumnKey] = *rowKindColumn_;
-  }
   if (restore_ != nullptr) {
     obj["restore"] = restore_->serialize();
   }
@@ -1256,10 +1233,6 @@ std::shared_ptr<const PaimonInsertTableHandle> PaimonInsertTableHandle::create(
   std::unordered_map<std::string, std::string> options;
   for (const auto& [key, value] : obj.at("options").items()) {
     options.emplace(key.asString(), value.asString());
-  }
-  std::optional<std::string> rowKindColumn;
-  if (const auto* rowKindColumnObj = obj.get_ptr(kRowKindColumnKey)) {
-    rowKindColumn = rowKindColumnObj->asString();
   }
   std::shared_ptr<const PaimonWriteRestore> restore;
   if (const auto* restoreObj = obj.get_ptr("restore")) {
@@ -1282,7 +1255,6 @@ std::shared_ptr<const PaimonInsertTableHandle> PaimonInsertTableHandle::create(
           obj.at("primaryKeys")),
       std::move(options),
       obj.at("overwrite").asBool(),
-      std::move(rowKindColumn),
       std::move(restore),
       std::move(schemas));
 }
